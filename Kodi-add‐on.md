@@ -22,13 +22,13 @@ Please note that Kodi version 19 (Matrix) or higher is required to install Howl 
 
 After installation check under "Add-ons / My add-ons / All". You should be able to see "Howl Sync" in the list. Select "Howl Sync" and you should see the add-on's screen, which will look similar to the screenshot.
 
-<a href="screenshots/kodi1.png"><img src="screenshots/kodi1.png" alt="Kodi"></a>
+<a href="https://github.com/Amethyst-Sysadmin/Howl/blob/master/screenshots/kodi1.png?raw=true"><img src="https://github.com/Amethyst-Sysadmin/Howl/blob/master/screenshots/kodi1.png?raw=true" alt="Kodi"></a>
 
 Note the "Status" of the add-on on the right hand side of the screen. If it is disabled, pick the "Enable" option to activate it.
 
 Next pick the "Configure" option to display the add-on's settings. The only one you will need to set is the "Remote IP address" setting. That must be set to the IP address of your Android phone that's running Howl on your local wi-fi network.
 
-<a href="screenshots/kodi2.png"><img src="screenshots/kodi2.png" alt="Kodi"></a>
+<a href="https://github.com/Amethyst-Sysadmin/Howl/blob/master/screenshots/kodi2.png?raw=true"><img src="https://github.com/Amethyst-Sysadmin/Howl/blob/master/screenshots/kodi2.png?raw=true" alt="Kodi"></a>
 
 ### Other Kodi configuration
 

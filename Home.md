@@ -1,1 +1,6 @@
-Welcome to the Howl wiki!
+The Howl wiki contains additional documentation on various aspects of the app.
+
+* [[Audio output|Audio-output]] - using Howl with audio estim devices (new in 0.6).
+* [[Developer information|Developer-information]] - any technical guidance or file format details specifically for developers.
+* [[HWL files|HWL-files]] - explains the point of HWL files, and how to convert existing audio files to HWL format.
+* [[Kodi add-on|Kodi-add‐on]] - installing and using Howl's Kodi add-on for automatic funscript sync.

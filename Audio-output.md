@@ -42,6 +42,8 @@ Sets how much of each individual wavelet we'll use for fading in and out. For ex
 **Carrier phase on each channel**
 Sets whether the carrier wave phase between the two channels is the same, offset or opposite. This probably has little effect if each channel is targeting a different body part. But if you have electrodes in close proximity, it can change how the channels interfere with each other, so you might find one setting preferable to the others.
 
+When using wavelet mode, the pulse rate (the number of wavelets per second) is determined by the pattern or file being played. Howl's main frequency range control sets the range of pulse rates that will be used.
+
 ### Continuous settings
 
 The settings provided in continuous mode are: -

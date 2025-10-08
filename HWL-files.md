@@ -1,6 +1,6 @@
 # HWL files
 
-HWL files are Howl's simple native format and can be used to store any pattern Howl can play. Currently they are mostly used for audio files that have been converted to work with Howl.
+HWL files are Howl's simple native format and can be used to store any pattern Howl can play. Currently they are mostly used for audio files that have been converted to work with Howl. This is mainly useful for devices like the Coyote that can't play audio directly.
 
 ## What's the point of HWL files?
 

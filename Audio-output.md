@@ -11,7 +11,7 @@ The audio output volume is scaled by the power levels in the app, so it's expect
 Howl supports two different methods of audio output that you can choose between (using the "Output type" setting), wavelet and continuous.
 
 ### Wavelet 
-The output is comprised of wavelets, which are short bursts of a faster fixed frequency carrier wave. This is similar to the technique used by Restim, but with a different implementation that targets stereo output rather than triphase interactions. This is a more modern and theoretically safer method that may require less energy transfer to achieve a particular level of sensation. It tends to work best with devices that directly pass through audio and do not add extra processing (e.g. most DIY stereostim devices).
+The output is comprised of wavelets, which are short bursts of a faster fixed frequency carrier wave. This is similar to the technique used by <a href="https://github.com/diglet48/restim">Restim</a>, but with a different implementation that targets stereo output rather than triphase interactions. This is a more modern and theoretically safer method that may require less energy transfer to achieve a particular level of sensation. It tends to work best with devices that directly pass through audio and do not add extra processing (e.g. most DIY stereostim devices).
 
 ### Continuous
 We output a continuous sound wave with a varying frequency. This is more similar to the traditional approach used by estim audio files, and might be better suited to devices that add their own processing (for example the 312 and 2B).

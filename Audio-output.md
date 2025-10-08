@@ -1,5 +1,7 @@
 # Audio output using Howl
 
+This page contains information about Howl's audio output feature (added in 0.6). This allows Howl to be used with most estim devices that accept audio input.
+
 ## Suggested settings
 
 Howl's default settings are mostly aimed towards the Coyote 3. When using with an audio based estim device I suggest changing (in "Settings"): -

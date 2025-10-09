@@ -9,6 +9,8 @@ Howl does not require "special" funscripts and is designed to be compatible with
 
 ## Funscript playback tips
 
+Use Howl's suggested electrode setup (where channel A is lower down than channel B), otherwise the positions of actions won't feel right.
+
 The most convenient way to use funscripts is through the [[Howl Sync add-on for Kodi|Kodi-add‐on]]. That allows Howl to automatically play funscripts that accompany videos, and to automatically sync its playback position with Kodi's video player. If you aren't using the Kodi add-on, you'll just need to have the .funscript files on your device, and manually press the play button at the same time as you start the video on whatever device you're using to view that.
 
 Howl always tracks time exactly in real-time from when you pressed the play button, so as long as your player is also correct in this regard, it should not go out of sync during file playback. Use the "Mute pulse output" function if you need to make adjustments to your electrodes - this stops sending pulses, but the file keeps playing so it will remain in sync.

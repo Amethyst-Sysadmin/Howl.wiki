@@ -80,7 +80,7 @@ Remote access may be disabled on Howl's settings page.
 **"API request to [URL] failed: HTTP Error 401: Unauthorized"**
 The remote access key specified in the Kodi add-on settings does not exactly match the one on Howl's settings page. Note that the key is case sensitive (the default randomly generated ones only use upper case letters and numbers).
 
-**"API request to [URL] failed: <urlopen error timed out>"**
+**"API request to [URL] failed: \<urlopen error timed out\>"**
 Two common reasons for this one are: -
 1) The "Remote IP address" specified in the Kodi add-on settings is not the correct IP address of the device you're running Howl on. Check your phone's IP address carefully. Be sure to look at the entire address, a common mistake is setting something like "192.168.0.80" when your network is actually using "192.168.1.80"
 2) Your Wi-Fi network isolates connected devices and does not allow any traffic between them (this is common on public Wi-Fi networks). On a private home network you can usually control this behaviour with a router setting, e.g. try turning off "guest network" mode.

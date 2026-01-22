@@ -2,8 +2,6 @@
 
 Advanced users who want to further tweak Howl's output can apply various interesting special effects (accessed via the player's "magic wand" button). The available options in the special effects menu are described below.
 
-The order in which effects are calculated is: output from source -> swap channels -> invert frequencies -> apply noise -> feel adjustments -> other scaling and flat adjustments.
-
 ### Apply special effects
 This is a quick toggle to turn all special effects on or off. When toggled on, any configured special effects will be applied. When toggled off, all the controls in the "Special effects" section are ignored and have no effect on output.
 
@@ -31,3 +29,9 @@ There's also a control to set the speed at which our generated noise changes. Hi
 
 ### Random frequency noise (amount/speed)
 The same concept as the random amplitude noise control, but affects frequency instead. This can be very useful with something like a converted audio file that just sits on one frequency (which is pretty common). By applying some random frequency noise at a slow speed, you can make the frequency shift around in a pleasing way instead.
+
+## Order of special effects
+
+The order in which effects are calculated is: output from source -> swap channels -> invert frequencies -> apply noise -> feel adjustments -> other scaling and flat adjustments.
+
+We swap channels first so that the other effects always apply to the channel they are labelled with. We do amplitude scaling last so that the control is effective in capping the output to the user's selected value.

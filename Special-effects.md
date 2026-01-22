@@ -32,6 +32,6 @@ The same concept as the random amplitude noise control, but affects frequency in
 
 ## Order of special effects
 
-The order in which effects are calculated is: output from source -> swap channels -> invert frequencies -> apply noise -> feel adjustments -> other scaling and flat adjustments.
+The order in which effects are calculated is: pattern from source -> swap channels -> invert frequencies -> apply noise -> feel adjustments -> other scaling and flat adjustments -> output.
 
 We swap channels first so that the other effects always apply to the channel they are labelled with. We do amplitude scaling last so that the control is effective in capping the output to the user's selected value.

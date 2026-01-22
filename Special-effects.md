@@ -2,8 +2,13 @@
 
 Advanced users who want to further tweak Howl's output can apply various interesting special effects (accessed via the player's "magic wand" button). The available options in the special effects menu are described below.
 
+The order in which effects are calculated is: output from source -> swap channels -> invert frequencies -> apply noise -> feel adjustments -> other scaling and flat adjustments.
+
 ### Apply special effects
 This is a quick toggle to turn all special effects on or off. When toggled on, any configured special effects will be applied. When toggled off, all the controls in the "Special effects" section are ignored and have no effect on output.
+
+### Amplitude feel
+
 
 **Invert channel A/B frequencies**
 This inverts all the frequencies played on that channel. So if it would have played the lowest frequency, it will instead play the highest frequency (and vice versa). Setting one or both of these when playing a converted audio file can be interesting, and sometimes gives a very different experience.

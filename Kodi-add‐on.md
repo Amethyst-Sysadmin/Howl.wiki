@@ -61,6 +61,8 @@ The later section just tests various standard stroking patterns. This is useful 
 
 Like everything else in Howl, remote funscript playback works even if you don't have your estim device connected. So you can test playing files in Kodi and check if that triggers playback in Howl, without needing to set up your estim equipment.
 
+Avoid having Howl's recorder in active (switched on) mode when playing back funscripts. Recording mode is not time accurate, so they will not stay in sync, and remote latency adjustment will not work.
+
 The "Sync delay" option in Howl Sync is how long the add-on waits after a Kodi operation (like skipping forward or loading a file) before it syncs the playback position with Howl. The default value is generally good. Setting too short a delay can cause missed skips or very inconsistent sync, because we might read the position too early before Kodi's video playback has properly got going again. Lowering the delay does not improve sync, it just makes Howl follow Kodi's position a bit quicker after a skip. If Kodi is running on a slow device, you might find that increasing the delay from the default gives you better sync results.
 
 If your phone regularly changes IP address on your home network, you might find it helpful to assign it a static IP instead of using DHCP.

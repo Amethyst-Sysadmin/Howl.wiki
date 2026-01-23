@@ -1,20 +1,25 @@
 # HWL files
 
-HWL files are Howl's simple native format and can be used to store any pattern Howl can play. Currently they are mostly used for audio files that have been converted to work with Howl. This is mainly useful for devices like the Coyote that can't play audio directly.
+HWL files are Howl's simple native file format, and are capable of storing any pattern that Howl can play. Currently they are mainly used for
+* Storing audio files that users have converted to work with Howl.
+* Storing patterns that have been saved using Howl's recorder feature.
 
 ## What's the point of HWL files?
 
-HWL files are audio files that have been converted in advance to work with Howl. The reason for doing this is that estim audio files usually contain a lot of data (often 40,000+ samples per second per channel). The Coyote can only actually play 40 different pulses per second at most, and has a very limited frequency range compared to what an audio file can contain. So most of this audio data is never really used. Apps that play audio will usually do some computationally expensive frequency and amplitude detection on the audio file to decide what pulses to actually send to the Coyote.
+HWL files are designed to offer a general way to store Howl's patterns (amplitudes and frequencies that change over time), which can work across all the devices that Howl supports. This is especially useful for digital devices like the Coyote, which are not directly capable of playing the audio files that would more traditionally be used to store estim signals.
 
-I thought "What if we do all the complicated frequency detection stuff in advance instead of doing it on the user's phone?" So that's essentially what an HWL file is. It's just a representation of what 40 pulses per second the Coyote would actually play. But we've done all the calculations in advance instead of doing them as the file plays.
+Traditional estim audio files are also not very efficient. They contain a lot of data (sometimes 40,000+ samples per second per channel). This is usually far in excess of what estim devices can actually reproduce - for example the Coyote 3 can play 40 pulses per second at most, and has a very limited frequency range compared to what an audio file can contain. Even for stereostim devices, much of the data in an audio file is not useful, as human nerves can only respond to a comparatively limited frequency range.
+
+An HWL file is essentially a representation of what 40 pulses per second a device like the Coyote would actually play. But instead of trying to do computationally expensive frequency detection in the background on the user's phone (which is how most other apps translate audio files for the Coyote), we've already done all the necessary calculations in advance.
 
 Advantages of this method: -
 * Much smaller file size. E.g. one popular 40 minute estim audio mp3 file is 92MB in size. This was reduced to 1.5MB when converted to HWL format.
 * Only very minimal processing is required on the user's device during playback, saving battery life.
 * There is potential to use a more advanced and accurate frequency detection algorithm, as the frequency detection will be done on a powerful PC in advance and doesn't need to run on a phone.
-* It's easier to map from the file to the Coyote's range, since we've already processed the whole audio in advance. So we already know what the loudest part of the file is, and what the highest frequency part of the file is, and can do scaling relative to that.
+* It's easier to map from the file to the device's range, since we've already processed the whole audio in advance. So we already know what the loudest part of the file is, and what the highest frequency part of the file is, and can do scaling relative to that.
+* The format being very lightweight allows for some neat tricks like how Howl's recorder can continuously store recent output.
 
-However there are some disadvantages, such as the format being specifically tailored to the 40 updates per second the Coyote 3 uses. That works well for this simple app, but wouldn't work for apps that want to support different devices with different capabilities. Another disadvantage is that if we change something about the converter (e.g. improving the algorithm, or fixing a bug) it's necessary to reconvert and redistribute existing HWL files to take advantage of those improvements.
+However, there are also some disadvantages. For example if we change something about the audio converter (e.g. improving the algorithm, or fixing a bug) it's necessary to reconvert and redistribute existing HWL files to take advantage of those improvements. Many of the format's advantages are also not really applicable to audio based estim devices that can accept audio input. But overall the HWL format is well suited to Howl's "native digital" design.
 
 ## How to convert audio files to HWL format
 

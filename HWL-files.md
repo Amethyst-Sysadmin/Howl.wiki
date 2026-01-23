@@ -17,7 +17,7 @@ Advantages of this method: -
 * Only very minimal processing is required on the user's device during playback, saving battery life.
 * There is potential to use a more advanced and accurate frequency detection algorithm, as the frequency detection will be done on a powerful PC in advance and doesn't need to run on a phone.
 * It's easier to map from the file to the device's range, since we've already processed the whole audio in advance. So we already know what the loudest part of the file is, and what the highest frequency part of the file is, and can do scaling relative to that.
-* The format being very lightweight allows for some neat tricks like how Howl's recorder can continuously store recent output.
+* The format being very lightweight allows for some neat tricks like how Howl's recorder feature can continuously record recent output.
 
 However, there are also some disadvantages. For example if we change something about the audio converter (e.g. improving the algorithm, or fixing a bug) it's necessary to reconvert and redistribute existing HWL files to take advantage of those improvements. Many of the format's advantages are also not really applicable to audio based estim devices that can accept audio input. But overall the HWL format is well suited to Howl's "native digital" design.
 

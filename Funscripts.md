@@ -1,15 +1,20 @@
 Funscript files are normally used with single axis "stroker" type toys. They contain a series of timestamps and positions that tells the stroker how to move. They are typically enjoyed alongside a video, with the motions reflecting what's happening in the video.
 
 Howl plays funscripts by converting that series of motions into output suitable for a stereo estim device in real-time. Key features of our algorithm include: -
-* A "top to bottom" positional panning effect between both channels so that actions feel like they're taking place in the right positions.
-* Continuously calculated velocity scaling so that faster strokes have a higher amplitude than slower strokes.
+* A positional panning effect between both channels so that actions feel like they're taking place in the right positions.
+* Amplitude scaling based on continuously calculated velocity and acceleration values. Slower movements will feel more gentle, and common script embellishments like rapid small movements have a natural feel.
+* Can compensate for latency in order to get correct sync between the video and your estim device output (when using our Kodi add-on).
 * Various tweakable parameters to tune the output to your liking.
 
-Howl does not require "special" funscripts and is designed to be compatible with the most commonly found type of funscript for a typical stroker device.
+## Funscript type
+
+Howl's algorithm is designed for the most common type of funscript, where the actions it contains represent up/down movements (the same funscripts that a stroker toy would use).
+
+Funscripts designed for Restim will not work well, as it uses them in a different way (they represent the various parameters that its algorithm uses rather than vertical movements).
 
 ## Funscript playback tips
 
-Use Howl's suggested electrode setup (where channel A is lower down than channel B), otherwise the positions of actions won't feel right.
+Use Howl's suggested electrode setup (where channel A feels lower down than channel B), otherwise the positions of actions won't feel right.
 
 The most convenient way to use funscripts is through the [[Howl Sync add-on for Kodi|Kodi-add‐on]]. That allows Howl to automatically play funscripts that accompany videos, and to automatically sync its playback position with Kodi's video player. If you aren't using the Kodi add-on, you'll just need to have the .funscript files on your device, and manually press the play button at the same time as you start the video on whatever device you're using to view that.
 

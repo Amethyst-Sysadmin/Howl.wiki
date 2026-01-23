@@ -47,6 +47,8 @@ After installing, do the following whenever you want to run the converter script
 5) Run the command `python hwl.py`
 6) You should see various output from the converter script as it runs and converts your audio files.
 
+The audio converter is designed mainly for traditional stereo or mono estim audio files, which use continuous waves at varying frequencies. Results might be poor with files designed for triphase configurations or files that make use of wavelet techniques.
+
 ## Additional HWL tools
 
 A command line python script for working with existing HWL files ("hwltools.py") is also available in the "Python" directory of the repository. It can do various handy operations with HWL files.

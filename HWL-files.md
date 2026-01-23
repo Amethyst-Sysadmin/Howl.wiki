@@ -47,3 +47,12 @@ After installing, do the following whenever you want to run the converter script
 5) Run the command `python hwl.py`
 6) You should see various output from the converter script as it runs and converts your audio files.
 
+## Additional HWL tools
+
+A command line python script for working with existing HWL files ("hwltools.py") is also available in the "Python" directory of the repository. It can do various handy operations with HWL files.
+* Extracting a section of an existing HWL file between specified times into a new HWL file.
+* Appending one HWL file to the end of another (including adding multiple repeats of a loop if desired).
+* Adding silence to the end of an HWL file.
+* Getting basic info on an HWL file such as its length in seconds or in pulses.
+
+This is helpful for advanced users who want to create long or complicated HWL files. It's possible to record individual sections or loops in the Howl app using the recorder feature, and join them together later on a PC using the command line tools.

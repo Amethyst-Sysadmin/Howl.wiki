@@ -20,7 +20,7 @@ The most convenient way to use funscripts is through the [[Howl Sync add-on for 
 
 Howl generally tracks time exactly in real-time from when you pressed the play button, so as long as your player is also correct in this regard, it should not go out of sync during file playback. Use the "Mute pulse output" function if you need to make adjustments to your electrodes - this stops sending pulses, but the file keeps playing so it will remain in sync.
 
-Avoid having Howl's recorder in active (switched on) mode when playing back funscripts. Recording mode is not time accurate, so they will not stay in sync, and remote latency adjustment will not work.
+Avoid having Howl's recorder in active (switched on) mode when playing back funscripts. Recording mode is not time accurate, so it will cause your funscripts to go out of sync (and any latency adjustments will not work).
 
 I found "action based" funscripts (where the motion corresponds to the physical actions in a video) gave a more immersive and enjoyable experience compared to other types (that might follow the beat of the music for example). But this is by no means a requirement, any funscript should play.
 

@@ -21,6 +21,13 @@ Advantages of this method: -
 
 However, there are also some disadvantages. For example if we change something about the audio converter (e.g. improving the algorithm, or fixing a bug) it's necessary to reconvert and redistribute existing HWL files to take advantage of those improvements. Many of the format's advantages are also not really applicable to audio based estim devices that can accept audio input. But overall the HWL format is well suited to Howl's "native digital" design.
 
+## Where to download HWL files
+
+For users who would like a library of HWL files to play, I converted almost everything in StimAddict's large estim audio file archive into HWL format (removing a few files that were corrupt or not in normal audio formats). I tried two different methods for the frequency detection and wasn't sure which was better overall, so am posting both sets of converted files. The majority of files will probably be very similar whichever one you pick, so I wouldn't worry too much about which to download.
+
+* <a href="https://drive.google.com/file/d/1fp_nS8np_0SdA-VeIV-_aKwfJxo0MFoi/view?usp=sharing">HWL files - Yin algorithm</a> This set might have slightly more stable frequency detection overall as we threw away low confidence detector values and used the last good value instead.
+* <a href="https://drive.google.com/file/d/1-C9zRFwMDyEzLXAFILvebUCY9-dysxTu/view?usp=sharing">HWL files - YinFFT algorithm</a> This set might possibly have better frequency detection results in noisy or challenging files.
+
 ## How to convert audio files to HWL format
 
 HWL conversion is done using a Python script on a PC, which is checked in to this repository (the "hwl.py" script in the "Python" directory). The script has a couple of dependencies (NumPy for large array handling and Aubio, which we use for frequency detection). The process of getting it running under Windows is as follows: -
@@ -40,9 +47,3 @@ After installing, do the following whenever you want to run the converter script
 5) Run the command `python hwl.py`
 6) You should see various output from the converter script as it runs and converts your audio files.
 
-## Where to download HWL files
-
-For people who can't be bothered with the above process and would just like some HWL files to play, I converted almost everything in StimAddict's large estim audio file archive into HWL format (removing a few files that were corrupt or not in normal audio formats). I tried two different methods for the frequency detection and wasn't sure which was better overall, so am posting both sets of converted files. The majority of files will probably be very similar whichever one you pick, so I wouldn't worry too much about which to download.
-
-* <a href="https://drive.google.com/file/d/1fp_nS8np_0SdA-VeIV-_aKwfJxo0MFoi/view?usp=sharing">HWL files - Yin algorithm</a> This set might have slightly more stable frequency detection overall as we threw away low confidence detector values and used the last good value instead.
-* <a href="https://drive.google.com/file/d/1-C9zRFwMDyEzLXAFILvebUCY9-dysxTu/view?usp=sharing">HWL files - YinFFT algorithm</a> This set might possibly have better frequency detection results in noisy or challenging files.

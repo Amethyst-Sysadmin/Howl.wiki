@@ -1,6 +1,6 @@
 The Howl wiki contains additional documentation on various aspects of the app.
 
-* [[Audio output|Audio-output]] - using Howl with audio estim devices (new in 0.6).
+* [[Audio output|Audio-output]] - using Howl with audio estim devices.
 * [[Developer information|Developer-information]] - any technical guidance or file format details specifically for developers.
 * [[Electrode setup and calibration|Electrode-setup-and-calibration]]
 * [[Funscripts]] - information about funscript files and using them with Howl.

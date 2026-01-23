@@ -10,7 +10,7 @@ HWL files are designed to offer a general way to store Howl's patterns (amplitud
 
 Traditional estim audio files are also not very efficient. They contain a lot of data (sometimes 40,000+ samples per second per channel). This is usually far in excess of what estim devices can actually reproduce - for example the Coyote 3 can play 40 pulses per second at most, and has a very limited frequency range compared to what an audio file can contain. Even for stereostim devices, much of the data in an audio file is not useful, as human nerves can only respond to a comparatively limited frequency range.
 
-An HWL file is essentially a representation of what 40 pulses per second a device like the Coyote would actually play. But instead of trying to do computationally expensive frequency detection in the background on the user's phone (which is how most other apps translate audio files for the Coyote), we've already done all the necessary calculations in advance.
+An HWL file is essentially a representation of what 40 pulses per second a device like the Coyote would actually play. Instead of trying to do computationally expensive frequency detection in the background on the user's phone (which is how most other apps translate audio files for the Coyote), we've already done all the necessary calculations in advance.
 
 Advantages of this method: -
 * Much smaller file size. E.g. one popular 40 minute estim audio mp3 file is 92MB in size. This was reduced to 1.5MB when converted to HWL format.

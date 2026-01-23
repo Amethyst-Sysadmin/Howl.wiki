@@ -22,7 +22,7 @@ It's not an exact science as you'll probably want to adjust power levels over th
 
 ### Calibration 2 - frequency balance
 
-Calibration 2 is a pattern that sweeps through all of the configured frequency range. It's designed to help you optimally set the frequency balance parameters (which are a feature of the Coyote hardware) so that high and low frequencies feel equally strong.
+Calibration 2 is a pattern that sweeps through all of the configured frequency range. It's designed to help Coyote 3 users optimally set the Coyote's frequency balance parameters so that high and low frequencies feel equally strong.
 
 The pattern changes channels periodically, as follows: -
 * Channel A only (16 seconds)

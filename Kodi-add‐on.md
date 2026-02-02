@@ -71,7 +71,7 @@ If your phone regularly changes IP address on your home network, you might find 
 
 If you are running both Howl and Kodi on the same device, set the remote IP address in the Kodi add-on to **127.0.0.1** (the local loopback interface) instead of your device's actual network IP.
 
-When Howl is running in the background (for example when you are using Kodi), Android OS restrictions might prevent Howl from launching the foreground service that we would normally use to make playback more reliable. Howl will log this in its debug log when it happens. If you see this and are experiencing unreliable playback, the solution is to disable Android battery optimisations for Howl (often buried deep in Android's application settings menu). Doing that should allow us to use the reliable method even when the app is in the background.
+When Howl is running in the background (for example when you are using Kodi), Android OS restrictions might prevent Howl from launching the foreground service that we would normally use to make playback more reliable. Howl will log this in its debug log when it happens. If you see this and are experiencing unreliable playback, the solution is to disable Android battery optimisations for Howl (often buried deep in Android's application settings menu). Doing that should allow us to use the reliable method even when Howl is in the background.
 
 ### Troubleshooting
 

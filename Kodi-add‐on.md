@@ -67,6 +67,12 @@ The "Sync delay" option in Howl Sync is how long the add-on waits after a Kodi o
 
 If your phone regularly changes IP address on your home network, you might find it helpful to assign it a static IP instead of using DHCP.
 
+### Running Howl and Kodi on the same device
+
+If you are running both Howl and Kodi on the same device, set the remote IP address in the Kodi add-on to **127.0.0.1** (the local loopback interface) instead of your device's actual network IP.
+
+When Howl is running in the background (for example when you are using Kodi), Android OS restrictions might prevent Howl from launching the foreground service that we would normally use to make playback more reliable. Howl will log this in its debug log when it happens. If you see this and are experiencing unreliable playback, the solution is to disable Android battery optimisations for Howl (often buried deep in Android's application settings menu). Doing that should allow us to use the reliable method even when the app is in the background.
+
 ### Troubleshooting
 
 The Howl Sync add-on logs various information to Kodi's main log file "kodi.log". See [this page](https://kodi.wiki/view/Template:LogfilePath) for where to find the log file on various platforms. Search the log for "[Howl]" to find the relevant lines. The log is in chronological order, so information about what you just did will generally be at the bottom. If something isn't working, the add-on will usually have logged some helpful information about what the problem is.

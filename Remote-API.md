@@ -20,3 +20,7 @@ Howl uses a "REST style" API where various endpoints can be accessed via HTTP re
 Access to Howl's API is controlled by the "Remote access key" displayed in Howl's "Settings" tab. This must be submitted as an HTTP bearer token alongside any request to the API.
 
 It's expected that the API will be used for communication between devices on a secure home network. Use on unsecured public networks or over the internet is not recommended, since the access key is sent in plain text, and could easily be obtained by an attacker.
+
+## Accessing the API
+
+Howl's API is accessed through the local network IP address of the device running Howl (typically your Android phone). The API always uses HTTP port 4695. For example to make a request to the /status endpoint, you would send an HTTP POST request to http://[YOUR_DEVICE_IP]:4695/status

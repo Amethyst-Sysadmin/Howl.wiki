@@ -26,3 +26,12 @@ It's expected that the API will be used for communication between devices on a s
 Howl's API is accessed through the local network IP address of the device running Howl (typically your Android phone). The API always uses HTTP port 4695. For example to make a request to the /status endpoint, you would send an HTTP POST request to `http://[YOUR_DEVICE_IP]:4695/status`
 
 An authorization header with your remote access key should be sent alongside the request, e.g. `Authorization: Bearer YOUR_ACCESS_KEY`
+
+## API responses
+
+Howl responds to all successful API requests with (explain success response JSON)
+
+(explain error responses)
+
+
+# List of available API endpoints

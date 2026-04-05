@@ -13,7 +13,7 @@ Howl's remote API is disabled by default. Enabling the "Allow remote access" opt
 
 ## API design
 
-Howl uses a "REST style" API where various endpoints can be accessed via HTTP requests to trigger functions. It is a simplified design that does not fully adhere to REST principles (e.g. all requests use HTTP POST).
+Howl uses a "REST style" API where various endpoints can be accessed via HTTP requests to trigger functions. JSON formatting is generally used to provide parameters and return information. The API uses a simplified design that does not fully adhere to REST principles (e.g. all requests use HTTP POST).
 
 ## Security
 

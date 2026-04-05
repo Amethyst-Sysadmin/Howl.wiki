@@ -29,9 +29,57 @@ An authorization header with your remote access key should be sent alongside the
 
 ## API responses
 
-Howl responds to all successful API requests with (explain success response JSON)
+Howl responds to all successful API requests with an HTTP 200 OK status code. The response body contains a JSON object representing the current state of the application. This allows you to immediately verify the result of your command (e.g., seeing the new power level after a `set_power` request).
 
-(explain error responses)
+The JSON response contains a root object with two nested objects: `options` (representing the main control panel state) and `player` (representing the player state).
+
+**Example success response body:**
+
+```json
+{
+  "options": {
+    "power_a": 50,
+    "power_b": 50,
+    "power_a_limit": 100,
+    "power_b_limit": 100,
+    "mute": false,
+    "auto_increase_power": false,
+    "swap_channels": false
+  },
+  "player": {
+    "playing": true,
+    "position": 12.5,
+    "title": "Example Script",
+    "duration": 120.0
+  }
+}
+```
+
+**Response fields:**
+
+*   `options`
+    *   `power_a` (Int): Current power level for Channel A (0-100).
+    *   `power_b` (Int): Current power level for Channel B (0-100).
+    *   `power_a_limit` (Int): The configured power limit for Channel A.
+    *   `power_b_limit` (Int): The configured power limit for Channel B.
+    *   `mute` (Boolean): Global mute state.
+    *   `auto_increase_power` (Boolean): State of the auto-increase feature.
+    *   `swap_channels` (Boolean): State of the channel swap feature.
+*   `player`
+    *   `playing` (Boolean): True if playback is active.
+    *   `position` (Double): Current playback position in seconds.
+    *   `title` (String): Filename or title of the current content.
+    *   `duration` (Double): Total duration of the current content in seconds.
+
+### Error responses
+
+If a request fails, Howl responds with an appropriate 4xx or 5xx HTTP status code.
+
+*   **401 Unauthorized:** Returned if the `Authorization` header is missing or contains an invalid access key.
+*   **400 Bad Request:** Returned if the request parameters are invalid (e.g., missing required fields, invalid file format, or logic errors such as `max` being less than `min`).
+*   **500 Internal Server Error:** Returned if an unexpected error occurs on the server while processing the request.
+
+Error responses typically contain a plain text message in the body describing the specific error (e.g., `"Invalid funscript file"`).
 
 
 # Available API endpoints

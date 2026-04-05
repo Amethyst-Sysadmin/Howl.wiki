@@ -29,7 +29,7 @@ An authorization header with your remote access key should be sent alongside the
 
 ## API responses
 
-Howl responds to all successful API requests with an HTTP 200 OK status code. The response body contains a JSON object representing the current state of the application. This allows you to immediately verify the result of your command (e.g., seeing the new power level after a `set_power` request).
+Howl responds to all successful API requests with an HTTP 200 OK status code. The response body contains a JSON object representing the current state of the application. This allows you to immediately verify the result of your command (e.g. seeing the new power level after a set_power request).
 
 The JSON response contains a root object with two nested objects: `options` (representing the main control panel state) and `player` (representing the player state).
 
@@ -38,18 +38,18 @@ The JSON response contains a root object with two nested objects: `options` (rep
 ```json
 {
   "options": {
-    "power_a": 50,
-    "power_b": 50,
-    "power_a_limit": 100,
-    "power_b_limit": 100,
+    "power_a": 30,
+    "power_b": 36,
+    "power_a_limit": 70,
+    "power_b_limit": 70,
     "mute": false,
     "auto_increase_power": false,
     "swap_channels": false
   },
   "player": {
     "playing": true,
-    "position": 12.5,
-    "title": "Example Script",
+    "position": 30.5,
+    "title": "nice_pattern.hwl",
     "duration": 120.0
   }
 }
@@ -58,25 +58,25 @@ The JSON response contains a root object with two nested objects: `options` (rep
 **Response fields:**
 
 *   `options`
-    *   `power_a` (Int): Current power level for Channel A (0-100).
-    *   `power_b` (Int): Current power level for Channel B (0-100).
+    *   `power_a` (Int): Current power level for Channel A (0-200).
+    *   `power_b` (Int): Current power level for Channel B (0-200).
     *   `power_a_limit` (Int): The configured power limit for Channel A.
     *   `power_b_limit` (Int): The configured power limit for Channel B.
-    *   `mute` (Boolean): Global mute state.
-    *   `auto_increase_power` (Boolean): State of the auto-increase feature.
-    *   `swap_channels` (Boolean): State of the channel swap feature.
+    *   `mute` (Boolean): True when global mute is active.
+    *   `auto_increase_power` (Boolean): True when power auto increase is active.
+    *   `swap_channels` (Boolean): True when swap channels is active.
 *   `player`
-    *   `playing` (Boolean): True if playback is active.
-    *   `position` (Double): Current playback position in seconds.
-    *   `title` (String): Filename or title of the current content.
-    *   `duration` (Double): Total duration of the current content in seconds.
+    *   `playing` (Boolean): True when any content is actively playing.
+    *   `position` (Double): The current playback position in seconds.
+    *   `title` (String): The title or filename of the playback source.
+    *   `duration` (Double): Total duration of the current playback source in seconds.
 
 ### Error responses
 
 If a request fails, Howl responds with an appropriate 4xx or 5xx HTTP status code.
 
-*   **401 Unauthorized:** Returned if the `Authorization` header is missing or contains an invalid access key.
-*   **400 Bad Request:** Returned if the request parameters are invalid (e.g., missing required fields, invalid file format, or logic errors such as `max` being less than `min`).
+*   **401 Unauthorized:** Returned if the `Authorization` header is missing or the access key is incorrect.
+*   **400 Bad Request:** Returned if the request parameters are invalid (e.g. missing required fields, invalid file format).
 *   **500 Internal Server Error:** Returned if an unexpected error occurs on the server while processing the request.
 
 Error responses typically contain a plain text message in the body describing the specific error (e.g., `"Invalid funscript file"`).

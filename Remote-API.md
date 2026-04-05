@@ -34,4 +34,4 @@ Howl responds to all successful API requests with (explain success response JSON
 (explain error responses)
 
 
-# List of available API endpoints
+# Available API endpoints

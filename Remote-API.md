@@ -11,6 +11,10 @@ The API is useful to advanced users and developers who would like to automate ce
 
 Howl's remote API is disabled by default. Enabling the "Allow remote access" option in Howl's "Settings" tab will allow devices to connect to the API.
 
+## API design
+
+Howl uses a "REST style" API where various endpoints can be accessed via HTTP requests to trigger functions. It is a simplified design that does not fully adhere to REST principles (e.g. all requests use HTTP POST).
+
 ## Security
 
 Access to Howl's API is controlled by the "Remote access key" displayed in Howl's "Settings" tab. This must be submitted as an HTTP bearer token alongside any request to the API.

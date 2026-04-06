@@ -182,7 +182,7 @@ Loads a funscript (supplied as a string).
 
 ### `/load_hwl`
 
-Loads a pattern from a HWL file.
+Loads a binary HWL file (supplied as a Base64 encoded string).
 
 **Parameters:**
 
@@ -192,8 +192,8 @@ Loads a pattern from a HWL file.
 **Example request:**
 ```json
 {
-  "title": "Built-in Pattern",
-  "hwl": "SG93bCBmaWxlIGJpbmFyeSBkYXRhIGhlcmU..."
+  "title": "My generated pattern",
+  "hwl": "SG93bCBmaWxlIGJpbmFyeSBkYXRhIGhlcmU ... "
 }
 ```
 

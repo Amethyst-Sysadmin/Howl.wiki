@@ -116,11 +116,11 @@ Retrieves the current status of the application without modifying any state.
 
 ### `/start_player`
 
-Starts or resumes playback. If the player is already playing, this command is ignored unless a `from` position is specified.
+Starts or resumes playback of the current source.
 
 **Parameters:**
 
-*   `from` (Double, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position or the beginning if stopped.
+*   `from` (Double, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
 
 **Example request:**
 ```json
@@ -133,7 +133,7 @@ Starts or resumes playback. If the player is already playing, this command is ig
 
 ### `/stop_player`
 
-Stops playback and resets the player position.
+Stops or pauses playback (can be resumed later with start_player).
 
 **Parameters:** None.
 
@@ -146,7 +146,7 @@ Stops playback and resets the player position.
 
 ### `/seek`
 
-Seeks to a specific timestamp in the currently loaded content. If the player is playing, playback continues from the new position.
+Seeks to a specific timestamp in the current playback source. If the player is already playing, playback continues from the new position. Only finite sources (such as HWL files and funscripts) are seekable.
 
 **Parameters:**
 
@@ -163,18 +163,18 @@ Seeks to a specific timestamp in the currently loaded content. If the player is 
 
 ### `/load_funscript`
 
-Loads a pattern from a Funscript JSON string.
+Loads a funscript (supplied as a string).
 
 **Parameters:**
 
-*   `title` (String, Optional): A display name for the loaded pattern. If omitted, the title may be extracted from the Funscript metadata or left blank.
+*   `title` (String, Optional): The name of the funscript, for display on the player. Blank if omitted.
 *   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
 
 **Example request:**
 ```json
 {
-  "title": "My Custom Pattern",
-  "funscript": "{ \"version\": \"1.0\", \"inverted\": false, \"range\": 100, \"actions\": [...] }"
+  "title": "Very nice funscript",
+  "funscript": "{ \"actions\": [{\"at\":0,\"pos\":0},{\"at\":3200,\"pos\":100}, ... ] }"
 }
 ```
 

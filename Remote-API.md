@@ -262,7 +262,7 @@ Sets or toggles the global mute state.
 
 **Parameters:**
 
-*   `value` (Boolean, Optional): The desired mute state (`true` for muted, `false` for unmuted). If omitted, the state will be toggled (muted becomes unmuted, and vice versa).
+*   `value` (Boolean, Optional): The desired mute state (`true` to mute, `false` to unmute). If the value parameter is omitted, the current mute state will be toggled.
 
 **Example request (Set mute on):**
 ```json
@@ -280,11 +280,11 @@ Sets or toggles the global mute state.
 
 ### `/set_swap_channels`
 
-Sets or toggles the channel swap state. When enabled, the output for Channel A and Channel B are swapped.
+Sets or toggles the swap channels feature.
 
 **Parameters:**
 
-*   `value` (Boolean, Optional): The desired state (`true` to enable swap, `false` to disable). If omitted, the state will be toggled.
+*   `value` (Boolean, Optional): The desired state (`true` to enable swap channels, `false` to disable). If the value parameter is omitted, the current state will be toggled.
 
 **Example request:**
 ```json
@@ -297,11 +297,11 @@ Sets or toggles the channel swap state. When enabled, the output for Channel A a
 
 ### `/set_auto_increase`
 
-Sets or toggles the "Auto Increase Power" feature.
+Sets or toggles the auto increase power feature.
 
 **Parameters:**
 
-*   `value` (Boolean, Optional): The desired state (`true` to enable, `false` to disable). If omitted, the state will be toggled.
+*   `value` (Boolean, Optional): The desired state (`true` to enable auto increase, `false` to disable). If the value parameter is omitted, the current state will be toggled.
 
 **Example request:**
 ```json

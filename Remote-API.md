@@ -174,7 +174,7 @@ Loads a funscript (supplied as a string).
 ```json
 {
   "title": "Very nice funscript",
-  "funscript": "{ "actions": [{\"at\":0,\"pos\":0},{\"at\":3200,\"pos\":100}, ... ] }"
+  "funscript": "{ \"version\": \"1.0\", \"inverted\": false, \"range\": 100, \"actions\": [...] }"
 }
 ```
 

@@ -167,7 +167,7 @@ Loads a funscript (supplied as a string).
 
 **Parameters:**
 
-*   `title` (String, Optional): The name of the funscript, for display on the player. Blank if omitted.
+*   `title` (String, Optional): The name of the funscript, to display on the player. Blank if omitted.
 *   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
 
 **Example request:**
@@ -186,7 +186,7 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 
 **Parameters:**
 
-*   `title` (String, Optional): A display name for the loaded pattern.
+*   `title` (String, Optional): The name of the HWL file, to display on the player. Blank if omitted.
 *   `hwl` (String, Required): The binary content of the HWL file, encoded as a Base64 string.
 
 **Example request:**
@@ -201,12 +201,12 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 
 ### `/set_power`
 
-Sets the absolute power level for a specific channel.
+Sets the absolute power level for one or both channels.
 
 **Parameters:**
 
-*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B).
-*   `power` (Int, Required): The target power level (typically 0-200).
+*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
+*   `power` (Int, Required): The desired power level (0-200).
 
 **Example request:**
 ```json
@@ -220,12 +220,12 @@ Sets the absolute power level for a specific channel.
 
 ### `/increment_power`
 
-Increases the power level for a specific channel by a specified amount.
+Increases the power level on one or both channels by a specified amount.
 
 **Parameters:**
 
-*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B).
-*   `step` (Int, Optional): The amount to increase the power by. Defaults to 0 if not provided (logic dependent).
+*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
+*   `step` (Int, Optional): The amount to increase the power by. Set to 0 to use the step size configured in Howl's settings.
 
 **Example request:**
 ```json
@@ -239,12 +239,12 @@ Increases the power level for a specific channel by a specified amount.
 
 ### `/decrement_power`
 
-Decreases the power level for a specific channel by a specified amount.
+Decreases the power level on one or both channels by a specified amount.
 
 **Parameters:**
 
-*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B).
-*   `step` (Int, Optional): The amount to decrease the power by. Defaults to 0 if not provided (logic dependent).
+*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
+*   `step` (Int, Optional): The amount to decrease the power by. Set to 0 to use the step size configured in Howl's settings.
 
 **Example request:**
 ```json

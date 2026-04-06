@@ -314,22 +314,21 @@ Sets or toggles the auto increase power feature.
 
 ### `/set_freq_range`
 
-Sets the active frequency range subset for the current pattern. This allows limiting the pattern to a specific frequency band.
+Adjusts Howl's main frequency range bar control, changing the frequency range that will be used during playback. Setting min to 0.0 and max to 1.0 will use the maximum range offered by the current output.
 
 **Parameters:**
 
-*   `min` (Double, Required): The minimum frequency value (0.0 to 1.0).
-*   `max` (Double, Required): The maximum frequency value (0.0 to 1.0).
+*   `min` (Double, Required): Position of the minimum frequency slider (0.0 to 1.0).
+*   `max` (Double, Required): Position of the maximum frequency slider (0.0 to 1.0).
 
 **Constraints:**
-*   Values must be between 0.0 and 1.0.
 *   `max` must be greater than `min`.
 *   The difference between `max` and `min` must be at least 0.01.
 
 **Example request:**
 ```json
 {
-  "min": 0.2,
-  "max": 0.8
+  "min": 0.25,
+  "max": 0.75
 }
 ```

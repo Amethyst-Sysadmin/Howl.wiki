@@ -79,7 +79,7 @@ If a request fails, Howl responds with an appropriate 4xx or 5xx HTTP status cod
 *   **400 Bad Request:** Returned if the request parameters are invalid (e.g. missing required fields, invalid file format).
 *   **500 Internal Server Error:** Returned if an unexpected error occurs on the server while processing the request.
 
-Error responses are returned in JSON format. The response body contains a root object with a nested `error` object, which includes a `message` string describing the specific error.
+Error responses are typically returned in JSON format. The response body contains a root object with a nested `error` object, which includes a `message` string describing the specific error.
 
 **Example error response body:**
 

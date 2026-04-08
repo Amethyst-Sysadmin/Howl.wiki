@@ -205,14 +205,14 @@ Sets the absolute power level for one or both channels.
 
 **Parameters:**
 
-*   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
-*   `power` (Int, Required): The desired power level (0-200).
+*   `power_a` (Int, Optional): The desired power level for channel A (0-200).
+*   `power_b` (Int, Optional): The desired power level for channel B (0-200).
 
 **Example request:**
 ```json
 {
-  "channel": 0,
-  "power": 50
+  "power_a": 20,
+  "power_b": 35
 }
 ```
 

@@ -44,7 +44,9 @@ The JSON response contains a root object with two nested objects: `options` (rep
     "power_b_limit": 70,
     "mute": false,
     "auto_increase_power": false,
-    "swap_channels": false
+    "swap_channels": false,
+    "freq_range_min": 0.0,
+    "freq_range_max": 0.5
   },
   "player": {
     "playing": true,
@@ -65,6 +67,8 @@ The JSON response contains a root object with two nested objects: `options` (rep
     *   `mute` (Boolean): True when global mute is active.
     *   `auto_increase_power` (Boolean): True when power auto increase is active.
     *   `swap_channels` (Boolean): True when swap channels is active.
+    *   `freq_range_min` (Double): Position of the minimum frequency range slider (0.0 to 1.0).
+    *   `freq_range_max` (Double): Position of the maximum frequency range slider (0.0 to 1.0).
 *   `player`
     *   `playing` (Boolean): True when any content is actively playing.
     *   `position` (Double): The current playback position in seconds.

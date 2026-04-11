@@ -5,7 +5,7 @@
 
 Howl provides a simple remote API that can be used to trigger certain functions of the app. This includes changing controls on the main control panel (such as raising the power level on a channel, or toggling mute) and controlling some functions of the player (such as loading a file, or starting and stopping playback).
 
-The API is useful to advanced users and developers who would like to automate certain functions, for example controlling Howl with their own scripts, or with smart home devices like physical buttons. The "Howl Sync" add-on for Kodi uses this API to communicate with Howl.
+The API is useful to advanced users and developers who would like to automate certain functions. For example controlling Howl with their own custom scripts, or using Home Assistant to tie functionality to smart home devices such as physical buttons.
 
 ## Enabling the API
 
@@ -406,4 +406,31 @@ Loads one of Howl's built-in activities. Use the `/available_activities` endpoin
 {
   "name": "RELENTLESS"
 }
+```
+
+# Controlling Howl using Home Assistant
+
+It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up a lot of interesting possibilities, since they can then be tied to any of the thousands of devices and conditions that Home Assistant supports. This includes various smart home devices like physical buttons, sensors etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.
+
+The best method to add Howl actions is using Home Assistant's [RESTful Command](https://www.home-assistant.io/integrations/rest_command/) integration. This requires adding text to Home Assistant's configuration.yaml file to define each Howl API command you want to use, along with the parameters you want to send.
+
+A simple example is provided below
+```yaml
+rest_command:
+  howl_inc_power:
+    url: "http://192.168.0.69:4695/increment_power"
+    method: post
+    content_type: "application/json"
+    verify_ssl: false
+    headers:
+      Authorization: Bearer TDKT1JACT2X4
+    payload: '{"channel": -1, "step": 1}'
+  howl_dec_power:
+    url: "http://192.168.0.69:4695/decrement_power"
+    method: post
+    content_type: "application/json"
+    verify_ssl: false
+    headers:
+      Authorization: Bearer TDKT1JACT2X4
+    payload: '{"channel": -1, "step": 1}'
 ```

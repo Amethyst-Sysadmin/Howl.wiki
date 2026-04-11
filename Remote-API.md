@@ -414,8 +414,12 @@ It's possible to set up any of Howl's API functions as actions in Home Assistant
 
 The best method to add Howl actions is using Home Assistant's [RESTful Command](https://www.home-assistant.io/integrations/rest_command/) integration. This requires adding text to Home Assistant's configuration.yaml file to define each Howl API command you want to use, along with the parameters you want to send.
 
-A simple example is provided below
-```yaml
+A simple example is provided below, which adds a "howl_inc_power" action to increase the power level on both channels by 1, and a corresponding "howl_dec_power" action to decrease the power level on both channels by 1.
+
+You would replace "192.168.0.69" with the IP address of your device running Howl, and replace "ABCDEF123456" with your Howl API key.
+```
+[existing lines from configuration.yaml file]
+
 rest_command:
   howl_inc_power:
     url: "http://192.168.0.69:4695/increment_power"
@@ -423,7 +427,7 @@ rest_command:
     content_type: "application/json"
     verify_ssl: false
     headers:
-      Authorization: Bearer TDKT1JACT2X4
+      Authorization: Bearer ABCDEF123456
     payload: '{"channel": -1, "step": 1}'
   howl_dec_power:
     url: "http://192.168.0.69:4695/decrement_power"
@@ -431,6 +435,6 @@ rest_command:
     content_type: "application/json"
     verify_ssl: false
     headers:
-      Authorization: Bearer TDKT1JACT2X4
+      Authorization: Bearer ABCDEF123456
     payload: '{"channel": -1, "step": 1}'
 ```

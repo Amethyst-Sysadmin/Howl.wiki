@@ -233,7 +233,7 @@ Increases the power level on one or both channels by a specified amount.
 **Parameters:**
 
 *   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
-*   `step` (Int, Optional): The amount to increase the power by. Set to 0 to use the step size configured in Howl's settings.
+*   `step` (Int, Optional): The amount to increase the power by. Set to 0 to use the step size configured in Howl's settings (default 0).
 
 **Example request:**
 ```json
@@ -252,7 +252,7 @@ Decreases the power level on one or both channels by a specified amount.
 **Parameters:**
 
 *   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
-*   `step` (Int, Optional): The amount to decrease the power by. Set to 0 to use the step size configured in Howl's settings.
+*   `step` (Int, Optional): The amount to decrease the power by. Set to 0 to use the step size configured in Howl's settings (default 0).
 
 **Example request:**
 ```json

@@ -417,8 +417,8 @@ The best method to add Howl actions is using Home Assistant's [RESTful Command](
 A simple example is provided below, which adds a "howl_inc_power" action to increase the power level on both channels by 1, and a corresponding "howl_dec_power" action to decrease the power level on both channels by 1.
 
 You would replace "192.168.0.69" with the IP address of your device running Howl, and replace "ABCDEF123456" with your Howl API key.
-```
-[existing lines from configuration.yaml file]
+```yaml
+# existing lines from your configuration.yaml file
 
 rest_command:
   howl_inc_power:

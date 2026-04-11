@@ -67,13 +67,13 @@ The JSON response contains a root object with two nested objects: `options` (rep
     *   `mute` (Boolean): True when global mute is active.
     *   `auto_increase_power` (Boolean): True when power auto increase is active.
     *   `swap_channels` (Boolean): True when swap channels is active.
-    *   `freq_range_min` (Double): Position of the minimum frequency range slider (0.0 to 1.0).
-    *   `freq_range_max` (Double): Position of the maximum frequency range slider (0.0 to 1.0).
+    *   `freq_range_min` (Float): Position of the minimum frequency range slider (0.0 to 1.0).
+    *   `freq_range_max` (Float): Position of the maximum frequency range slider (0.0 to 1.0).
 *   `player`
     *   `playing` (Boolean): True when any content is actively playing.
-    *   `position` (Double): The current playback position in seconds.
+    *   `position` (Float): The current playback position in seconds.
     *   `title` (String): The title or filename of the playback source.
-    *   `duration` (Double): Total duration of the current playback source in seconds.
+    *   `duration` (Float): Total duration of the current playback source in seconds.
 
 ### Error responses
 
@@ -124,7 +124,7 @@ Starts or resumes playback of the current source.
 
 **Parameters:**
 
-*   `from` (Double, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
+*   `from` (Float, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
 
 **Example request:**
 ```json
@@ -154,7 +154,7 @@ Seeks to a specific timestamp in the current playback source. If the player is a
 
 **Parameters:**
 
-*   `position` (Double, Required): The timestamp (in seconds) to seek to.
+*   `position` (Float, Required): The timestamp (in seconds) to seek to.
 
 **Example request:**
 ```json
@@ -322,8 +322,8 @@ Adjusts Howl's main frequency range bar control, changing the frequency range th
 
 **Parameters:**
 
-*   `min` (Double, Required): Position of the minimum frequency slider (0.0 to 1.0).
-*   `max` (Double, Required): Position of the maximum frequency slider (0.0 to 1.0).
+*   `min` (Float, Required): Position of the minimum frequency slider (0.0 to 1.0).
+*   `max` (Float, Required): Position of the maximum frequency slider (0.0 to 1.0).
 
 **Constraints:**
 *   `max` must be greater than `min`.

@@ -171,7 +171,9 @@ Loads a funscript (supplied as a string).
 
 **Parameters:**
 
-*   `title` (String, Optional): The name of the funscript, to display on the player. Blank if omitted.
+*   `title` (String, Optional): The name of the funscript, to display on the player.
+*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default false).
+*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 *   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
 
 **Example request:**
@@ -190,7 +192,9 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 
 **Parameters:**
 
-*   `title` (String, Optional): The name of the HWL file, to display on the player. Blank if omitted.
+*   `title` (String, Optional): The name of the HWL file, to display on the player.
+*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default true).
+*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 *   `hwl` (String, Required): The binary content of the HWL file, encoded as a Base64 string.
 
 **Example request:**
@@ -395,6 +399,7 @@ Loads one of Howl's built-in activities. Use the `/available_activities` endpoin
 **Parameters:**
 
 *   `name` (String, Required): The internal name of the activity to load (e.g. `"CALIBRATION1"` or `"CHAOS"`).
+*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 
 **Example request:**
 ```json

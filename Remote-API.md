@@ -120,95 +120,6 @@ Retrieves the current status of the application without modifying any state.
 
 ---
 
-### `/start_player`
-
-Starts or resumes playback of the current source.
-
-**Parameters:**
-
-*   `from` (Float, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
-
-**Example request:**
-```json
-{
-  "from": 10.5
-}
-```
-
----
-
-### `/stop_player`
-
-Stops or pauses playback (can be resumed later with start_player).
-
-**Parameters:** None.
-
-**Example request:**
-```json
-{}
-```
-
----
-
-### `/seek`
-
-Seeks to a specific timestamp in the current playback source. If the player is already playing, playback continues from the new position. Only finite sources (such as HWL files and funscripts) are seekable.
-
-**Parameters:**
-
-*   `position` (Float, Required): The timestamp (in seconds) to seek to.
-
-**Example request:**
-```json
-{
-  "position": 45.0
-}
-```
-
----
-
-### `/load_funscript`
-
-Loads a funscript (supplied as a string).
-
-**Parameters:**
-
-*   `title` (String, Optional): The name of the funscript, to display on the player.
-*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default false).
-*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
-*   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
-
-**Example request:**
-```json
-{
-  "title": "Very nice funscript",
-  "funscript": "{ \"actions\":[{\"at\":0,\"pos\":0},{\"at\":3200,\"pos\":100},{\"at\":3920,\"pos\":60}, ... ]}"
-}
-```
-
----
-
-### `/load_hwl`
-
-Loads a binary HWL file (supplied as a Base64 encoded string).
-
-**Parameters:**
-
-*   `title` (String, Optional): The name of the HWL file, to display on the player.
-*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default true).
-*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
-*   `hwl` (String, Required): The binary content of the HWL file, encoded as a Base64 string.
-
-**Example request:**
-```json
-{
-  "title": "My generated pattern",
-  "hwl": "SG93bCBmaWxlIGJpbmFyeSBkYXRhIGhlcmU ... "
-}
-```
-
----
-
 ### `/set_power`
 
 Sets the absolute power level for one or both channels.
@@ -345,6 +256,53 @@ Adjusts Howl's main frequency range bar control, changing the frequency range th
 
 ---
 
+### `/start_player`
+
+Starts or resumes playback of the current source.
+
+**Parameters:**
+
+*   `from` (Float, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
+
+**Example request:**
+```json
+{
+  "from": 10.5
+}
+```
+
+---
+
+### `/stop_player`
+
+Stops or pauses playback (can be resumed later with start_player).
+
+**Parameters:** None.
+
+**Example request:**
+```json
+{}
+```
+
+---
+
+### `/seek`
+
+Seeks to a specific timestamp in the current playback source. If the player is already playing, playback continues from the new position. Only finite sources (such as HWL files and funscripts) are seekable.
+
+**Parameters:**
+
+*   `position` (Float, Required): The timestamp (in seconds) to seek to.
+
+**Example request:**
+```json
+{
+  "position": 45.0
+}
+```
+
+---
+
 ### `/available_activities`
 
 Retrieves a list of all available built-in activities. This is useful for discovering valid activity names to use with the `/load_activity` endpoint.
@@ -409,6 +367,50 @@ Loads one of Howl's built-in activities. Use the `/available_activities` endpoin
   "name": "RELENTLESS"
 }
 ```
+
+---
+
+### `/load_funscript`
+
+Loads a funscript (supplied as a string).
+
+**Parameters:**
+
+*   `title` (String, Optional): The name of the funscript, to display on the player.
+*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default false).
+*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
+*   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
+
+**Example request:**
+```json
+{
+  "title": "Very nice funscript",
+  "funscript": "{ \"actions\":[{\"at\":0,\"pos\":0},{\"at\":3200,\"pos\":100},{\"at\":3920,\"pos\":60}, ... ]}"
+}
+```
+
+---
+
+### `/load_hwl`
+
+Loads a binary HWL file (supplied as a Base64 encoded string).
+
+**Parameters:**
+
+*   `title` (String, Optional): The name of the HWL file, to display on the player.
+*   `loop` (Boolean, Optional): Automatically loop when we reach the end (default true).
+*   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
+*   `hwl` (String, Required): The binary content of the HWL file, encoded as a Base64 string.
+
+**Example request:**
+```json
+{
+  "title": "My generated pattern",
+  "hwl": "SG93bCBmaWxlIGJpbmFyeSBkYXRhIGhlcmU ... "
+}
+```
+
+---
 
 # Controlling Howl using Home Assistant
 

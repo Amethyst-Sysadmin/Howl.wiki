@@ -262,7 +262,7 @@ Starts or resumes playback of the current source.
 
 **Parameters:**
 
-*   `from` (Float, Optional): The timestamp (in seconds) to start playback from. If omitted, playback starts from the current position.
+*   `from` (Float, Optional): The timestamp (in seconds) to start playback from. Only applicable to finite sources, such as HWL files and funscripts. If omitted, playback starts from the current position.
 
 **Example request:**
 ```json

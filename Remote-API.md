@@ -419,7 +419,7 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 
 # Controlling Howl using Home Assistant
 
-It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up a lot of interesting possibilities, since they can then be tied to any of the thousands of devices and conditions that Home Assistant supports. This includes various smart home devices like physical buttons, sensors etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.
+It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up many interesting possibilities, since they can then be tied to any of the thousands of smart home devices that Home Assistant supports, including sensors, physical buttons etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.
 
 The best method to add Howl actions is using Home Assistant's [RESTful Command](https://www.home-assistant.io/integrations/rest_command/) integration. This requires adding text to Home Assistant's configuration.yaml file to define each Howl API command you want to use, along with the parameters you want to send.
 

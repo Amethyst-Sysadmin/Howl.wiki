@@ -25,7 +25,7 @@ Howl's remote API is disabled by default. Enabling the "Allow remote access" opt
 
 Howl's API is accessed through the local network IP address of the device running Howl (typically your Android phone). The API always uses HTTP port 4695. For example to make a request to the /status endpoint, you would send an HTTP POST request to `http://[YOUR_DEVICE_IP]:4695/status`
 
-## Example code
+## Libraries and example code
 
 A full Python implementation of the Howl API that includes all the endpoints ("howlapi.py") can be found in the "python" folder of the repository. This should be ready for developers to use.
 
@@ -113,7 +113,7 @@ Retrieves the current status of the application without modifying any state.
 
 **Parameters:** None.
 
-**Example request:**
+**Example request body:**
 ```json
 {}
 ```
@@ -129,7 +129,7 @@ Sets the absolute power level for one or both channels.
 *   `power_a` (Int, Optional): The desired power level for channel A (0-200).
 *   `power_b` (Int, Optional): The desired power level for channel B (0-200).
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "power_a": 20,
@@ -148,7 +148,7 @@ Increases the power level on one or both channels by a specified amount.
 *   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
 *   `step` (Int, Optional): The amount to increase the power by. Set to 0 to use the step size configured in Howl's settings (default 0).
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "channel": 0,
@@ -167,7 +167,7 @@ Decreases the power level on one or both channels by a specified amount.
 *   `channel` (Int, Required): The channel identifier (0 for Channel A, 1 for Channel B, -1 for both channels).
 *   `step` (Int, Optional): The amount to decrease the power by. Set to 0 to use the step size configured in Howl's settings (default 0).
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "channel": 1,
@@ -185,14 +185,14 @@ Sets or toggles the global mute state.
 
 *   `value` (Boolean, Optional): The desired mute state (`true` to mute, `false` to unmute). If the value parameter is omitted, the current mute state will be toggled.
 
-**Example request (Set mute on):**
+**Example request body (Set mute on):**
 ```json
 {
   "value": true
 }
 ```
 
-**Example request (Toggle mute):**
+**Example request body (Toggle mute):**
 ```json
 {}
 ```
@@ -207,7 +207,7 @@ Sets or toggles the swap channels feature.
 
 *   `value` (Boolean, Optional): The desired state (`true` to enable swap channels, `false` to disable). If the value parameter is omitted, the current state will be toggled.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "value": true
@@ -224,7 +224,7 @@ Sets or toggles the auto increase power feature.
 
 *   `value` (Boolean, Optional): The desired state (`true` to enable auto increase, `false` to disable). If the value parameter is omitted, the current state will be toggled.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "value": false
@@ -246,7 +246,7 @@ Adjusts Howl's main frequency range bar control, changing the frequency range th
 *   `max` must be greater than `min`.
 *   The difference between `max` and `min` must be at least 0.01.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "min": 0.25,
@@ -264,7 +264,7 @@ Starts or resumes playback of the current source.
 
 *   `from` (Float, Optional): The timestamp (in seconds) to start playback from. Only applicable to finite sources, such as HWL files and funscripts. If omitted, playback starts from the current position.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "from": 10.5
@@ -279,7 +279,7 @@ Stops or pauses playback (can be resumed later with start_player).
 
 **Parameters:** None.
 
-**Example request:**
+**Example request body:**
 ```json
 {}
 ```
@@ -294,7 +294,7 @@ Seeks to a specific timestamp in the current playback source. If the player is a
 
 *   `position` (Float, Required): The timestamp (in seconds) to seek to.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "position": 45.0
@@ -345,7 +345,7 @@ Retrieves a list of all available built-in activities. This is useful for discov
     *   `name` (String): The internal identifier for the activity.
     *   `display_name` (String): A human-readable display name for the activity.
 
-**Example request:**
+**Example request body:**
 ```json
 {}
 ```
@@ -361,10 +361,11 @@ Loads one of Howl's built-in activities. Use the `/available_activities` endpoin
 *   `name` (String, Required): The internal name of the activity to load (e.g. `"CALIBRATION1"` or `"CHAOS"`).
 *   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 
-**Example request:**
+**Example request body:**
 ```json
 {
-  "name": "RELENTLESS"
+  "name": "RELENTLESS",
+  "play": false
 }
 ```
 
@@ -381,10 +382,12 @@ Loads a funscript (supplied as a string).
 *   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 *   `funscript` (String, Required): The complete JSON content of the Funscript file as a string.
 
-**Example request:**
+**Example request body:**
 ```json
 {
   "title": "Very nice funscript",
+  "loop": false,
+  "play": true,
   "funscript": "{ \"actions\":[{\"at\":0,\"pos\":0},{\"at\":3200,\"pos\":100},{\"at\":3920,\"pos\":60}, ... ]}"
 }
 ```
@@ -402,10 +405,12 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 *   `play` (Boolean, Optional): The initial playback state, true to start playback immediately (default false).
 *   `hwl` (String, Required): The binary content of the HWL file, encoded as a Base64 string.
 
-**Example request:**
+**Example request body:**
 ```json
 {
-  "title": "My generated pattern",
+  "title": "greatpattern.hwl",
+  "loop": true,
+  "play": true,
   "hwl": "SG93bCBmaWxlIGJpbmFyeSBkYXRhIGhlcmU ... "
 }
 ```

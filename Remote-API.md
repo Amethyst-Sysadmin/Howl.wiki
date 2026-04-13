@@ -408,6 +408,12 @@ Loads one of Howl's built-in activities. Use the `/available_activities` endpoin
 }
 ```
 
+## Example code
+
+A full Python implementation of the Howl API that includes all the endpoints ("howlapi.py") can be found in the "python" folder of the repository. This should be ready for developers to use.
+
+A basic demo of web-based "remote control" for Howl ("howl_remote.html") can be found in the "remote_control" folder of the repository. It allows users to control an instance of Howl that is running on the same network. It's not particularly polished, being largely AI generated, and is intended more as a showcase of the sort of thing that can be made using the API.
+
 # Controlling Howl using Home Assistant
 
 It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up a lot of interesting possibilities, since they can then be tied to any of the thousands of devices and conditions that Home Assistant supports. This includes various smart home devices like physical buttons, sensors etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.

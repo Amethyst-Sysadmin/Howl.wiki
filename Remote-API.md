@@ -7,11 +7,7 @@ Howl provides a simple remote API that can be used to trigger certain functions 
 
 The API is useful to advanced users and developers who would like to automate certain functions. For example controlling Howl with their own custom scripts, or using Home Assistant to tie functionality to smart home devices such as physical buttons.
 
-## Enabling the API
-
-Howl's remote API is disabled by default. Enabling the "Allow remote access" option in Howl's "Settings" tab will allow devices to connect to the API.
-
-## API design
+## Design
 
 Howl uses a "REST style" API where various endpoints can be accessed via HTTP requests to trigger functions. JSON formatting is generally used to provide parameters and to return information. The API uses a simplified design that does not fully adhere to REST principles (e.g. all requests use HTTP POST).
 
@@ -20,6 +16,10 @@ Howl uses a "REST style" API where various endpoints can be accessed via HTTP re
 Access to Howl's API is controlled by the "Remote access key" displayed in Howl's "Settings" tab. This must be submitted as a bearer token in the Authorization header in all requests to the API e.g. `Authorization: Bearer YOUR_ACCESS_KEY`
 
 It's expected that the API will be used for communication between devices on a secure home network. Use on unsecured public networks or over the internet is not recommended, since the access key is sent in plain text, and could easily be obtained by an attacker.
+
+## Enabling the API
+
+Howl's remote API is disabled by default. Enabling the "Allow remote access" option in Howl's "Settings" tab will allow devices to connect to the API.
 
 ## API location
 

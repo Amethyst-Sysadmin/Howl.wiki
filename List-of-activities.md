@@ -57,3 +57,18 @@ Essentially the same pattern as simplex pro, but the rotation speed only goes be
 
 ### Sliding vibrator
 Designed to feel like a vibrator being slowly and teasingly moved over... well whatever you put your electrodes on! Power is based on our positional algorithm and varies as the vibrator slowly moves around. Movement is smooth and at varying (but generally slow) speeds. Sometimes it will stop and hold position for a few seconds. The frequency sits on a fixed value for a while and only changes from time to time (representing the vibrator being switched to a different speed).
+
+### Succubus
+A powerful and devious succubus has been imprisoned within the app code (it's a long story involving lots of candles, a beautiful virgin and a blessed USB stick). She's not happy about it. The patterns she unleashes upon her victims might be smooth and seductive, or glitchy and hectic, and her mood can change at any time. If you dare to select this activity, prepare for a complex and evolving experience far beyond the normal constraints of CPU power and mortal mathematics.
+
+<details>
+  <summary>Click for spoiler</summary>
+  
+  Generation actually uses a combination of the techniques from two activities in previous versions of Howl, "Random shapes" and "Additive". We start by generating 4 random cyclical wave shapes (2 used for creating amplitudes and 2 for frequencies). We generate each shape by essentially throwing out 2 to 6 random points, and then linking those points together with curves.
+  
+  Once we have our base random wave shapes, we combine them together in different random proportions to generate our actual output. This was inspired by the audio technique of additive synthesis. For example the channel A amplitude might come from 30% of our first amplitude shape, plus 70% of our second amplitude shape. Channel B amplitude would use a different proportion of the same shapes. With this technique, A and B can either be highly related or not very related at all (depending on the proportions rolled), adding even more variety to the output.
+  
+  Then, if that wasn't already enough randomness, we also introduce a bunch of independent probabilities for how things like our wave shapes, their speeds, and the 4 different proportions we use change over time.
+  
+  The overall result produces some pretty wild patterns, with characteristics that can vary a great deal. It can almost feel like an intelligence is putting them together behind the scenes, which is what inspired the name and description!
+</details>

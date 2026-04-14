@@ -2,6 +2,10 @@
 
 Howl is a native Android app, which is written in Kotlin and uses Jetpack Compose. The files in the repository are for Android Studio, which is the recommended way to work on or build the app.
 
+## Remote API
+
+Howl includes a "REST style" remote API that developers can use to trigger functions of the app. This is documented on the [[Remote API|Remote-API]] wiki page.
+
 ## Technical description of the HWL file format
 
 The custom HWL format that the app uses for preconverted audio files is a very simple one.

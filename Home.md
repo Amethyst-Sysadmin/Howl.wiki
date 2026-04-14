@@ -7,5 +7,5 @@ The Howl wiki contains additional documentation on various aspects of the app.
 * [[HWL files|HWL-files]] - explains the point of HWL files, and how to convert existing audio files to HWL format.
 * [[Kodi add-on|Kodi-add‐on]] - installing and using Howl's Kodi add-on for automatic funscript sync.
 * [[List of activities|List-of-activities]]
-* [[Remote API|Remote-API]]
+* [[Remote API|Remote-API]] - API documentation for advanced users and developers
 * [[Special effects|Special-effects]]

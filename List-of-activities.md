@@ -32,6 +32,25 @@ One channel has a very fast sawtooth wave, and the other has a very slow sawtoot
 ## Infinite licks
 A phantom tongue (or is it multiple tongues?) repeatedly licks you at varying positions and speeds, with little regard for the laws of physics. It's a complicated pattern with instantaneous jumps and a high level of speed and amplitude variance. This is generally one for high frequency enjoyers, as only the top half of the configured frequency range is used.
 
+### Manual controls (temporary)
+
+You can manually specify the lick parameters. This is mostly just for fun and experimentation, since the automatic mode would normally change them faster than a human can adjust the controls.
+
+**Lick start point**
+Where the lick starts for the purposes of our positional effect calculation. 0 represents electrode A, 1 represents electrode B, other values represent positions in between the two.
+
+**Lick end point**
+Where the lick ends for the purposes of our positional effect calculation. 0 represents electrode A, 1 represents electrode B, other values represent positions in between the two.
+
+**Lick type**
+There are two distinct types of lick movement. Unidirectional, where the lick moves smoothly from the start point to the end point, and then teleports back to the start. And bidirectional, where the lick moves smoothly from the start point to the end point, and then moves smoothly from the end point back to the start point.
+
+**Amp type**
+Offers several different patterns for our amplitude calculation which gives the licks a different feel. For example they might be highly consistent, or more disjointed (like tongue flicks).
+
+**Average speed / Rate**
+Picks the overall average speed that the pattern will play at. This activity has a high level of random variance built in, so the actual speed of each individual lick can be much faster or slower than you picked. The average speed changes to the new value over time, rather than instantly. The "rate" slider controls how quickly we reach the new speed (e.g. we would speed up very gradually at low rates, and more quickly at high rates).
+
 ---
 
 ## Luxury HJ

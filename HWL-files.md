@@ -30,7 +30,7 @@ For users who would like a library of HWL files to play, I converted almost ever
 
 ## How to convert audio files to HWL format
 
-HWL conversion is done using a Python script on a PC, which is checked in to this repository (the "hwl.py" script in the "Python" directory). Make sure to use the **Download raw file** option if you're getting it using Github's web interface - this avoids a problem where users accidentally download part of Github's site instead of the actual script (which then won't run for obvious reasons).
+HWL conversion is done using a Python script on a PC, which is checked in to this repository (the "hwl.py" script in the "Python" directory). Make sure to use the "**Download raw file**" option if you're getting it using Github's web interface. This avoids a problem where users accidentally download part of Github's site instead of the actual script (which then won't run for obvious reasons).
 
 The script has a couple of dependencies (NumPy for large array handling and Aubio, which we use for frequency detection). The process of getting it running under Windows is as follows: -
 

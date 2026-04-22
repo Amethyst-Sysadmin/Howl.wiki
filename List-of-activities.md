@@ -5,7 +5,7 @@ A short description of each of Howl's built-in activities is given below. Please
 ## BJ megamix
 An ambitious activity that moves randomly between four distinct stages, intended to represent aspects of a blowjob. The stages are suck, deepthroat, tip licks, and full length (base to tip) licks. The licking stages are typically shorter and are intended to break up the main patterns and make the flow of the activity more interesting. Can you feel the differences between all four patterns?
 
-### Manual controls (all temporary)
+### Manual controls (temporary)
 
 **Stage**
 Selects which of the 4 distinct stages will play.
@@ -14,7 +14,11 @@ Selects which of the 4 distinct stages will play.
 Picks the desired speed that the pattern will play at. The speed changes to the new value over time, rather than instantly. The "rate" slider controls how quickly we reach the new speed (e.g. we would speed up very gradually at low rates, and more quickly at high rates).
 
 ## Chaos
-Generates completely random frequencies and amplitudes on both channels, the Coyote equivalent of "white noise". To add a bit of additional interest, how long each value is held for changes periodically and can be anywhere from 1-10 cycles (0.025 seconds to 0.25 seconds).
+Generates purely random frequencies and amplitudes on both channels, the Coyote equivalent of "white noise". How long each value is held is configurable by the user.
+
+### Permanent settings
+**Cycle time**
+How long (in seconds) we will hold each value for before generating a new random pulse.
 
 ## Fast/slow
 One channel has a very fast sawtooth wave, and the other has a very slow sawtooth wave. One starts at the maximum frequency, and one starts at the minimum frequency. Over the course of an iteration of the pattern, the slow wave speeds up, the fast wave slows down, the minimum frequency wave inreases in frequency, and the maximum frequency wave reduces in frequency. Until the waves on each channel have essentially swapped, and then the pattern repeats. To make things a bit more interesting the sawtooth waves can go in either direction and can be linear or hermite interpolated. Sometimes aspects of the pattern will swap instantaneously at the end of an iteration.

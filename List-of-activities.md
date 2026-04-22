@@ -13,6 +13,8 @@ Selects which of the 4 distinct stages will play.
 **Target speed / Rate**
 Picks the desired speed that the pattern will play at. The speed changes to the new value over time, rather than instantly. The "rate" slider controls how quickly we reach the new speed (e.g. we would speed up very gradually at low rates, and more quickly at high rates).
 
+
+
 ## Chaos
 Generates purely random frequencies and amplitudes on both channels, the Coyote equivalent of "white noise". How long each value is held is configurable by the user.
 

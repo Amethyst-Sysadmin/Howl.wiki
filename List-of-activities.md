@@ -2,7 +2,7 @@
 
 A short description of each of Howl's built-in activities is given below. Please keep in mind that nothing is gender restricted, regardless of how it's described. One of the great things about estim is that it's all just electrons, and your perception of patterns could be different from mine.
 
-Every activity offers an "Available for random select" permanent setting. When active, that activity is eligible to be picked by the "Random activity change" feature. When disabled, it will not be randomly selected. You can always choose any activity manually from the list. Activities that will not be selected automatically have a red hue in the list.
+Every activity offers an "Available for random select" permanent setting. When active, that activity is eligible to be picked by the "Random activity change" feature. When disabled, it will never be randomly selected. You can always select any activity manually. Activities that will not be selected automatically have a red hue in the list.
 
 ## BJ megamix
 An ambitious activity that moves randomly between four distinct stages, intended to represent aspects of a blowjob. The stages are suck, deepthroat, tip licks, and full length (base to tip) licks. The licking stages are typically shorter and are intended to break up the main patterns and make the flow of the activity more interesting. Can you feel the differences between all four patterns?

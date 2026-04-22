@@ -18,9 +18,11 @@ Picks the desired speed that the pattern will play at. The speed changes to the 
 ## Chaos
 Generates purely random frequencies and amplitudes on both channels, the Coyote equivalent of "white noise". How long each value is held is configurable by the user.
 
-### Permanent settings
+### Settings
 **Cycle time**
 How long (in seconds) we will hold each value for before generating a new random pulse.
+
+---
 
 ## Fast/slow
 One channel has a very fast sawtooth wave, and the other has a very slow sawtooth wave. One starts at the maximum frequency, and one starts at the minimum frequency. Over the course of an iteration of the pattern, the slow wave speeds up, the fast wave slows down, the minimum frequency wave inreases in frequency, and the maximum frequency wave reduces in frequency. Until the waves on each channel have essentially swapped, and then the pattern repeats. To make things a bit more interesting the sawtooth waves can go in either direction and can be linear or hermite interpolated. Sometimes aspects of the pattern will swap instantaneously at the end of an iteration.

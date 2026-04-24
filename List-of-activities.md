@@ -58,6 +58,27 @@ Picks the overall average speed that the pattern will play at. This activity has
 ## Luxury HJ
 Inspired by some good old fashioned stroking, there's lots of smooth top to bottom activity using our positional algorithm. The speed shifts around smoothly and fairly often. "What makes it luxury?" you may ask. From time to time a different "bonus" pattern can appear on either channel which is supposed to feel like flickering touches around those electrodes directly. That might be a sweeping palm, or a probing finger. Depends on your imagination and where you put your electrodes I guess. Ooh la la!
 
+### Settings
+**Bonus pattern probability**
+Adjusts how likely the bonus pattern, which may appear randomly on either channel, is to occur. It can be disabled entirely by setting 0.0.
+
+**Amplitude jitter**
+Adjusts how much the power can vary with each individual stroke. The default is 0.15, which gives some natural variance, but still feels fairly consistent. At 0.0 every stroke is the same, which feels more precise and robotic. Increasing the value gives a less consistent and more random feel.
+
+**Timing jitter**
+Similar to amplitude jitter above, but this one varies the timing, making individual strokes a little faster or slower.
+
+### Manual controls (temporary)
+
+**Target stroke speed / Rate**
+Adjusts the desired stroke speed (before the timing jitter is applied). Higher values stroke faster. The "rate" slider controls how quickly we reach the new speed you set (e.g. we would speed up very gradually at low rates, and more quickly at high rates).
+
+**Bonus A**
+Immediately starts the bonus pattern on channel A. It will end automatically after 10-25 seconds.
+
+**Bonus B**
+Immediately starts the bonus pattern on channel B. It will end automatically after 10-25 seconds.
+
 ---
 
 ## Milkmaster 3000

@@ -117,23 +117,30 @@ Generates patterns that are always based around a classic repeating wave shape a
 ---
 
 ## Simplex
-An activity based on simplex noise, which is a computer graphics technique that could be used to generate a random landscape in a game (for example). We use it here to generate a seemingly endless pattern of unpredictable rolling peaks and troughs. This version produces a classic simplex noise pattern, with a chart that looks very much like a landscape. Parameters such as the traversal speed  will vary smoothly over time. Because this classic simplex generation completely lacks any repetition, you might not find it as pleasurable as the other options.
+An activity based on simplex noise, which is a computer graphics technique that could be used to generate a random landscape in a game (for example). We use it here to generate a seemingly endless pattern of unpredictable rolling peaks and troughs.
 
-Frequency generation works in a similar way, but traverses the pattern at a fixed slow speed. The frequencies will shift around their range slowly in a fairly pleasing and natural way (all three of the simplex patterns actually use exactly the same frequency generation).
+Frequency generation works in a similar way (and is the same for all three presets), traversing the pattern at a fixed slow speed. The frequencies shift around their range slowly in a fairly pleasing and natural way.
 
----
+### Settings
 
-## Simplex Pro
-An enhanced simplex pattern that introduces a repetitive element, while still being able to vary endlessly. Our classic simplex pattern took the A and B channel amplitudes from either side of a circle centred at our position in the landscape. So they often move in a connected way (as the points are close to each other) but aren't exactly the same. I thought "Hmm, what if we also spin the circle round?" and the unholy abomination that is our simplex pro pattern was born.
+**Preset**
+Allows the user to select between three different simplex noise based patterns, which are described below. I found the "Pro" and "Turbo" variants worked well with a triphase Coyote setup.
 
-Because we move forward at a slower rate, and our circle is spinning, we usually pass close to the same points on the landscape several times. This introduces some very nice repetition which the standard simplex pattern lacked, and very often results in "pumping" patterns that go back and forth between our two channels.
+#### Standard
+
+This version produces a classic simplex noise pattern, with a chart that looks very much like a landscape. Parameters such as the traversal speed will vary smoothly over time. Because this classic simplex generation completely lacks any repetition, you might not find it as pleasurable as the other options.
+
+#### Pro
+
+An enhanced simplex pattern that introduces a repetitive element, while still being able to vary endlessly. Our classic simplex pattern took the A and B channel amplitudes from either side of a circle centred at our position in the landscape. So they often move in a connected way (as the points are close to each other) but aren't exactly the same. I thought "Hmm, what if we also spin the circle round?" and our simplex pro pattern was born.
+
+Because we move forward at a slower rate, and our circle is spinning, we usually pass close to the same points on the landscape several times. This introduces some nice repetition which the standard simplex pattern lacked, and often results in "pumping" patterns that go back and forth between our two channels.
 
 Simplex pro is the most varied of our simplex noise based patterns, and the level of repetition will vary significantly as our traversal speed and rotation speed smoothly shift around their ranges.
 
----
+#### Turbo
+A similar base pattern to "Pro", but the rotation speed only goes between very fast and absolutely ridiculous. Probably not suitable for humans! ;)
 
-## Simplex Turbo
-Essentially the same pattern as simplex pro, but the rotation speed only goes between very fast and absolutely ridiculous. Probably not suitable for humans! ;)
 
 ---
 

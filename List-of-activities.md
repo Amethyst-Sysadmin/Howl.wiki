@@ -140,6 +140,24 @@ Essentially the same pattern as simplex pro, but the rotation speed only goes be
 ## Sliding vibrator
 Designed to feel like a vibrator being slowly and teasingly moved over... well whatever you put your electrodes on! Power is based on our positional algorithm and varies as the vibrator slowly moves around. Movement is smooth and at varying (but generally slow) speeds. Sometimes it will stop and hold position for a few seconds. The frequency sits on a fixed value for a while and only changes from time to time (representing the vibrator being switched to a different speed).
 
+### Settings
+**Hold probability**
+Adjusts how likely a "hold" is to occur, which is when the vibrator briefly stays in the same place (for 1-3 seconds) after a movement. 0.0 disables holds, 1.0 does a hold after every movement.
+
+**Pulse duty cycle**
+Optionally gives the vibrator an on/off "pulsing" effect. With a pulse duty cycle of 1.0 (default), the vibrator is always on. Setting the duty cycle to 0.7 means it will be on 70% of the time and off 30% of the time, so our "pulsing" effect starts.
+
+**Pulse time**
+When the pulse duty cycle is less than 1.0, this slider may be used to adjust the length of each pulse. The pulsing on and off will be very fast at low values, and slower at high values.
+
+### Manual controls (temporary)
+
+**Target position/ Rate**
+Allows the user to move the vibrator around manually, by setting the target position it will move to. 0.0 is the channel A position, 1.0 is the channel B position, other values are in between the two channels. The "rate" slider controls how quickly the vibrator will reach the position you set (it moves extremely slowly at low rates, and faster at high rates).
+
+**Frequency**
+Directly controls the frequency of the pattern. For example a value of 0.5 means the frequency half way up Howl's configured frequency range will be used.
+
 ---
 
 ## Succubus

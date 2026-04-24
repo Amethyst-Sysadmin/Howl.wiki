@@ -101,6 +101,14 @@ This is probably more of a "finisher" pattern. Channel B sits at high power the 
 ## Penetration
 Inspired by: just sex innit mate. The channel B part of the wave is quite unusually shaped and is designed to peak at different points to the A wave, helping to represent the in/out movements. Lots of smooth speed changes over time. There are also some more subtle random changes to "feel" and how the frequency range is used over time. Uses plenty of artistic licence and needs a healthy dose of imagination (as with most of these).
 
+### Manual controls (temporary)
+
+**Target speed / Rate**
+Adjusts the desired pattern speed. The "rate" slider controls how quickly we reach the new speed you set (e.g. we would speed up very gradually at low rates, and more quickly at high rates).
+
+**Target feel exponent / Rate**
+Adjusts the desired feel exponent. This is a fairly subtle effect, where lower values result in the pattern making more use of lower frequencies. The "rate" slider controls how quickly we reach the new exponent you set.
+
 ---
 
 ## Relentless

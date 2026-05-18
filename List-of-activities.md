@@ -148,7 +148,7 @@ An activity where the output is primarily based on a simple sine wave. Every 8-1
 
 ### Manual controls (temporary)
 
-When manual control is active, the parameters do not randomly change between iterations and are instead fixed based on the values you've set.
+When manual control is active, the parameters do not randomly change on each iteration and are instead fixed based on the values you've set.
 
 **Sine magnitude**
 Adjusts the size of the individual "laps" that the wave does. At 0.0 the output is flat and the wave doesn't lap at all.

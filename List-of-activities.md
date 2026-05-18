@@ -141,6 +141,26 @@ Simplex pro is the most varied of our simplex noise based patterns, and the leve
 #### Turbo
 A similar base pattern to "Pro", but the rotation speed only goes between very fast and absolutely ridiculous. Probably not suitable for humans! ;)
 
+---
+
+## Sine time
+An activity where the output is primarily based on a simple sine wave. Every 8-15 seconds the pattern fades out, and there's a short randomised delay before the next iteration. To make things more interesting, parameters like the speed and magnitude of the sine wave, and the offset between channel A and B, change on each iteration. But the overall effect is always a nice "lapping waves" kind of pattern, this activity never changes too wildly.
+
+### Manual controls (temporary)
+
+When manual control is active, the parameters do not randomly change between iterations and are instead fixed based on the values you've set.
+
+**Sine magnitude**
+Adjusts the size of the individual "laps" that the wave does. At 0.0 the output is flat and the wave doesn't lap at all.
+
+**Sine speed**
+Adjusts how quickly the wave laps (in iterations per second).
+
+**Sine offset**
+Adjusts the offset of the output between channels A and B. At 0.0 the sine wave is the same on both channels. Increasing or decreasing the offset shifts the channels apart, so that the peak on B occurs before or after A.
+
+**Frequency change**
+Adjusts how much the frequency changes on each lap of the wave. Positive values increase the frequency as the wave peaks, whereas negative values decrease it.
 
 ---
 

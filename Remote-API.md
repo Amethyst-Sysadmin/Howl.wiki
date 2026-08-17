@@ -501,6 +501,83 @@ This endpoint may return a 400 code error with the message "No active stream" if
 
 ---
 
+
+# Alternative WebSocket API
+
+Howl also provides a persistent WebSocket version of its API, which supports exactly the same functionality as the REST API documented above. The WebSocket API is preferred for applications that need to make very frequent requests (for example real-time streaming), since it avoids the overhead of needing to establish a new HTTP connection with each request.
+
+## Location and Connection
+
+The WebSocket version of the API runs on port 4696, and is accessed via the local network IP address of the device running Howl (typically your Android phone). A single endpoint `/ws` is used for all requests.
+
+WebSocket API location: `ws://[YOUR_DEVICE_IP]:4696/ws`
+
+## Authentication
+
+The WebSocket API uses first message authentication, so you only need to authenticate once when you initially connect.
+
+Immediately after connecting, the first message you send over the WebSocket must be a JSON object containing your Howl remote access key:
+```json
+{
+  "api_key": "YOUR_ACCESS_KEY"
+}
+```
+If successful, Howl will reply with an authentication success message. If the key is incorrect or the format is invalid, Howl will return an error and close the connection.
+
+## Sending Commands
+
+Once authenticated, you send commands as JSON text frames. Instead of hitting different URL paths like the REST API, you instead specify the target endpoint and its parameters within the JSON payload. All the endpoints and parameters are the same as for the REST API documented above.
+
+**Example command message:**
+```json
+{
+  "endpoint": "set_power",
+  "params": {
+    "power_a": 20,
+    "power_b": 35
+  }
+}
+```
+*Note: For endpoints that do not require parameters (like `status` or `stop_player`), you can simply omit the `params` field or set it to `null`.*
+
+## Receiving Responses
+
+All responses are sent back as JSON messages over the same WebSocket connection. The response payload wraps the standard API response body inside a metadata object that includes an HTTP-like status code and the endpoint name.
+
+**Example success response:**
+```json
+{
+  "status": 200,
+  "endpoint": "set_power",
+  "body": {
+    "options": { ... },
+    "player": { ... }
+  }
+}
+```
+
+**Example error response:**
+```json
+{
+  "status": 400,
+  "endpoint": "set_freq_range",
+  "body": {
+    "error": {
+      "message": "max must be greater than min"
+    }
+  }
+}
+```
+
+## Key Differences to the REST API
+
+*   **Port:** 4696 (REST uses 4695).
+*   **Protocol:** WebSocket (`ws://`) instead of HTTP (`http://`).
+*   **Connection:** Persistent connection; you only authenticate once and can send multiple commands sequentially without reconnecting.
+*   **Routing:** Endpoints are defined via the `"endpoint"` string field in the JSON payload, rather than distinct URL paths.
+*   **Responses:** Returned as JSON messages containing `status`, `endpoint`, and `body` fields, rather than standard HTTP response codes and raw bodies.
+
+
 # Controlling Howl using Home Assistant
 
 It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up many interesting possibilities, since they can then be tied to any of the thousands of smart home devices that Home Assistant supports, including sensors, physical buttons etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.

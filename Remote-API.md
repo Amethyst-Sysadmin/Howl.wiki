@@ -414,6 +414,93 @@ Loads a binary HWL file (supplied as a Base64 encoded string).
 
 ---
 
+
+### `/start_stream`
+
+Initialises a real-time streaming pulse source and immediately begins playback. This creates a continuous stream that accepts pulse data via the `/stream_pulse` endpoint. Calling this endpoint while a stream is already active will replace the existing stream with a new one.
+
+Once the stream is active, you must continuously send pulses to it at appropriate intervals. If no pulses are received for 5 seconds, the stream will be automatically terminated.
+
+The WebSocket API is suggested for streaming usage. High pulse rates will not be possible with the REST API due to the overhead of establishing a new connection with every call to stream_pulse.
+
+Streaming is suggested only for applications that require generating output in real-time. For fixed patterns that are known in advance, use the load_hwl endpoint instead for immunity to network issues during playback. Latency compensation is also not possible in streaming mode, since we do not know the future.
+
+**Parameters:**
+
+*   `pulse_rate_hz` (Int, Optional): The number of pulses per second you intend to send to the stream (default 10).
+*   `buffer_size` (Int, Optional): The size of the internal buffer Howl will allocate to store incoming pulses (default 3). Larger buffers provide more resilience against timing jitter, but increase potential latency.
+*   `interpolate` (Boolean, Optional): When set to `true`, Howl will interpolate between pulses for you to bring the stream's output to its standard 40Hz rate. This results in smoother output (especially at lower pulse rates), but adds 1 pulse worth of additional latency. Default true.
+*   `title` (String, Optional): The title or name of the stream to display on the player.
+
+**Constraints:**
+
+*   `pulse_rate_hz` must be between 1 and 40.
+*   `buffer_size` must be between 2 and 40.
+
+**Example request body:**
+
+```json
+{
+  "pulse_rate_hz": 20,
+  "buffer_size": 5,
+  "interpolate": true,
+  "title": "My awesome stream"
+}
+```
+
+---
+
+### `/stop_stream`
+
+Cleanly terminates a real-time stream that was previously initiated with start_stream. The stream ends immediately, without playing out any remaining buffer. If you wish to guarantee that the buffer plays out, make a final call to stream_pulse sending silence, and then wait for the total duration of your buffer before calling stop_stream.
+
+A success response is always returned, and just signifies that Howl executed the stop_stream command (even if there was no active stream to stop).
+
+**Example request body:**
+
+```json
+{}
+```
+
+---
+
+### `/stream_pulse`
+
+Adds one or more pulses to the active stream buffer. This endpoint is designed to be called repeatedly to feed real-time data into a stream that has already been initialised using start_stream.
+
+Typically you will supply one pulse object at a time, at intervals of 1/pulse_rate_hz seconds (the pulse rate you supplied when starting the stream). If your application has data available in advance and you specified a sufficient buffer, you can alternatively opt to deliver multiple pulses at a time (e.g. send 4 at a time to supply a 40Hz stream while only making 10 API requests per second).
+
+Howl does some buffer management for you to provide consistent output. If a pulse does not arrive in time and the buffer is empty, we will repeat the last pulse that was sent. If pulses arrive when the buffer is already full, the oldest pulses in the buffer will be automatically dropped to make space for the new incoming ones. No errors are returned in these cases, this is considered normal behaviour. Despite these measures, for a high quality stream it is important for your application to send pulses with precise and consistent timing.
+
+This endpoint may return a 400 code error with the message "No active stream" if a streaming source is not active in Howl. In this case your application should stop sending pulses to the stream. This can occur even if you did not terminate the stream, for example if the user manually changed to another source in the app.
+
+**Note:** Since it is designed to be called very frequently and have minimal overhead, this endpoint returns an empty JSON object `{}` upon success instead of the standard application status response.
+
+**Parameters:**
+
+*   `pulses` (Array, Required): One or more pulse objects to add to the stream buffer.
+    *   `ampA` (Float): Normalised amplitude for channel A (0.0 to 1.0).
+    *   `ampB` (Float): Normalised amplitude for channel B (0.0 to 1.0).
+    *   `freqA` (Float): Normalised frequency for channel A (0.0 to 1.0).
+    *   `freqB` (Float): Normalised frequency for channel B (0.0 to 1.0).
+
+**Example request body:**
+
+```json
+{
+  "pulses": [
+    {
+      "ampA": 0.75,
+      "ampB": 0.5,
+      "freqA": 0.5,
+      "freqB": 1.0
+    }
+  ]
+}
+```
+
+---
+
 # Controlling Howl using Home Assistant
 
 It's possible to set up any of Howl's API functions as actions in Home Assistant. This opens up many interesting possibilities, since they can then be tied to any of the thousands of smart home devices that Home Assistant supports, including sensors, physical buttons etc. Setting up a Home Assistant server is beyond the scope of this document, so we'll only cover what's necessary to integrate Howl.

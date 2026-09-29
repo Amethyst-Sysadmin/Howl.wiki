@@ -32,7 +32,7 @@ I found it helpful to use the "Positional" conversion algorithm and play the pat
 
 ## Settings
 
-Most useful settings for the FOC Stim can be found in the "Device" tab. The other tabs have general settings that Howl offers for all output devices. Some general settings don't function very intuitively on the FOC because of how we're translating patterns for it.
+Most useful settings for the FOC Stim can be found in the "Device" tab. The other tabs have general settings that Howl offers for all output devices. Some general settings don't function very intuitively on the FOC because of the way we're translating patterns for it.
 
 All of the FOC Stim specific settings are explained below.
 
@@ -42,7 +42,7 @@ This is a key setting and controls how Howl converts its stereo patterns into fo
 
 #### Stereo emulation
 
-This is the traditional approach for converting stereo patterns to four phase, and tends to feel smooth and predictable. It works by treating the first two electrodes like channel A, and the second two electrodes like channel B. So electrodes 1 & 2 always have the same intensity, and electrodes 3 & 4 always have the same intensity. For some patterns it can feel a bit too simplistic, since it doesn't really take advantage of the FOC's per electrode control.
+This is the traditional approach for converting stereo patterns to four phase, and tends to feel smooth and predictable. It works by treating the first two electrodes like channel A, and the second two electrodes like channel B. So electrodes 1 & 2 always have the same intensity, and electrodes 3 & 4 always have the same intensity. For some patterns it can feel a bit too simplistic, since it doesn't take advantage of the FOC's per electrode control.
 
 #### Dynamic (default)
 

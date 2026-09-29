@@ -28,7 +28,7 @@ Of course you can use any electrode configuration you like. But maintaining a si
 
 Calibrate your electrodes as desired using the sliders in the "Device" tab (in the FOC Stim output's settings). They all start at maximum (0.0dB), and you should reduce any individual electrodes that feel too strong. You will typically not need to move the sliders very much, a reduction to -1 or -2 dB will often be enough.
 
-I found it helpful to use the "Positional" conversion algorithm and play the pattern from the "Calibrate position" activity while adjusting the calibration sliders, since that produces smooth up and down strokes through all the electrodes.
+I found it helpful to use the "Positional" conversion algorithm and play the pattern from the "Calibrate position" activity while adjusting the FOC's calibration sliders, since that produces smooth up and down strokes through all the electrodes. Don't actually do the positional calibration as it is not helpful on the FOC (leave it set to 0.5). It's just a useful test pattern.
 
 ## Settings
 

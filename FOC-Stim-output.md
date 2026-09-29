@@ -42,7 +42,7 @@ This is a key setting and controls how Howl converts its stereo patterns into fo
 
 #### Stereo emulation
 
-This is the traditional approach for converting stereo patterns to four phase, and tends to feel smooth and predictable. It works by treating the first two electrodes like channel A, and the second two electrodes like channel B. So electrodes 1 & 2 always have the same intensity, and electrodes 3 & 4 always have the same intensity. For some patterns it can feel a bit too simplistic, since it doesn't take advantage of the FOC's per electrode control.
+This is the standard approach for converting stereo patterns to four phase, and tends to feel smooth and predictable. It works by treating the first two electrodes like channel A, and the second two electrodes like channel B. So electrodes 1 & 2 always have the same intensity, and electrodes 3 & 4 always have the same intensity. For some patterns it can feel a bit too simplistic, since it doesn't take advantage of the FOC's per electrode control.
 
 #### Dynamic (default)
 

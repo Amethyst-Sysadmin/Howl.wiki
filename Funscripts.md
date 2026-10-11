@@ -13,9 +13,9 @@ Using our [[Howl Sync add-on for Kodi|Kodi-add‐on]] (or other similar software
 
 If you are not using synchronisation software, you can instead load your .funscript file into Howl's player manually, and press the play button at the same time as you start the video (on whatever device you're using to view that). But this is a relatively clumsy method that is prone to small timing errors, and will not follow skips.
 
-For maximum immersion you will probably need to make some adjustments to get correct sync with your chosen video. If using Howl Sync (or similar add-ons), adjust the player's "Remote Latency" setting. This is a permanent adjustment and will be applied with every file, so should be used to correct for the typical latency you experience.
+For maximum immersion you will probably need to make some adjustments to get correct sync with your chosen video. If using Howl Sync (or similar add-ons), adjust the player's "Remote Latency" setting. This is a permanent adjustment and will be applied for all files, so should be used to correct for the typical latency you experience.
 
-If you are not using the add-on (or just want to correct one file where the sync is off) you can instead use the player's "Sync fine tune" setting. This makes a temporary timing adjustment that only applies to the current file.
+If you are not using the add-on, or just want to correct one file where the sync is off, you can instead use the player's "Sync fine tune" setting. This makes a temporary timing adjustment that will be reset whenever a new file is loaded.
 
 ## Where to find funscript files
 

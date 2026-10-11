@@ -45,9 +45,7 @@ Howl's standard JSON status response contains a root object with two nested obje
     "power_b_limit": 70,
     "mute": false,
     "auto_increase_power": false,
-    "swap_channels": false,
-    "freq_range_min": 0.0,
-    "freq_range_max": 0.5
+    "swap_channels": false
   },
   "player": {
     "playing": true,
@@ -68,8 +66,6 @@ Howl's standard JSON status response contains a root object with two nested obje
     *   `mute` (Boolean): True when global mute is active.
     *   `auto_increase_power` (Boolean): True when power auto increase is active.
     *   `swap_channels` (Boolean): True when swap channels is active.
-    *   `freq_range_min` (Float): Position of the minimum frequency range slider (0.0 to 1.0).
-    *   `freq_range_max` (Float): Position of the maximum frequency range slider (0.0 to 1.0).
 *   `player`
     *   `playing` (Boolean): True when any content is actively playing.
     *   `position` (Float): The current playback position in seconds.
@@ -225,29 +221,6 @@ Sets or toggles the auto increase power feature.
 ```json
 {
   "value": false
-}
-```
-
----
-
-### `/set_freq_range`
-
-Adjusts Howl's main frequency range bar control, changing the frequency range that will be used during playback. Setting min to 0.0 and max to 1.0 will use the maximum range offered by the current output.
-
-**Parameters:**
-
-*   `min` (Float, Required): Position of the minimum frequency slider (0.0 to 1.0).
-*   `max` (Float, Required): Position of the maximum frequency slider (0.0 to 1.0).
-
-**Constraints:**
-*   `max` must be greater than `min`.
-*   The difference between `max` and `min` must be at least 0.01.
-
-**Example request body:**
-```json
-{
-  "min": 0.25,
-  "max": 0.75
 }
 ```
 
@@ -560,10 +533,10 @@ All responses are sent back as JSON messages over the same WebSocket connection.
 ```json
 {
   "status": 400,
-  "endpoint": "set_freq_range",
+  "endpoint": "load_funscript",
   "body": {
     "error": {
-      "message": "max must be greater than min"
+      "message": "Invalid funscript file"
     }
   }
 }

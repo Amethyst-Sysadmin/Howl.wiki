@@ -72,7 +72,7 @@ Adjust the intensity of the output. The maximum setting of 0.12 is roughly equiv
 
 Sets what proportion of the time the FOC is active. At the default setting of 0.25, the FOC is firing wavelets 25% of the time, and is idle 75% of the time. Howl uses shorter pulses at high frequencies and longer pulses at low frequencies to try to maintain this proportion. This is partly for sensation reasons and partly to help with intensity balance across the frequency range.
 
-Lower values transfer less energy to the user (potentially causing less densensitisation), but might not feel as good. So this value represents a trade off.
+Lower values transfer less energy to the user (potentially causing less densensitisation), but might not feel as good. So this setting represents a trade off.
 
 Because the FOC hardware can only make pulses so short or long, the actual ratio can exceed this target (especially if using very high pulse frequencies over 100Hz).
 

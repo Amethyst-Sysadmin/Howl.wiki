@@ -88,6 +88,33 @@ There are two very distinct stages. First the "WOMP" stage where strokes (which 
 
 ---
 
+## Million
+Provides many different short looping patterns. Each pattern is identified by a number between 1 and 1,000,000. The patterns vary in duration (from 1 to 12 seconds) and complexity.
+
+The patterns in the Million activity are the same for all users. It's simple to share your best discoveries with other people just by giving them the pattern number.
+
+### Settings
+**Auto advance pattern**
+When active, automatically advances to the next numbered pattern each time the configured delay elapses. This allows for a more hands-off approach.
+
+**Auto advance delay (seconds)**
+The time to play each pattern for before moving to the next one, when auto advance is enabled.
+
+### Controls
+**Pattern number**
+The large pattern number in the center shows which pattern we are currently playing. Tapping the pattern number brings up an input control that allows you to skip to any desired pattern number.
+
+**Back/forward arrows**
+The back and forward arrows on either side of the pattern number can be used to move to the next or previous pattern in the sequence.
+
+**Heart symbol**
+Tapping the heart symbol marks/unmarks the current pattern as a favourite. If the current pattern is a favourite, the heart and the pattern number text will have a coloured highlight.
+
+**Next/previous arrows**
+The next and previous arrows on either side of the heart symbol can be used to jump between the patterns that you have previously marked as favourites.
+
+---
+
 ## Opposites
 Channel A's frequency and power both each shift around the whole range in fairly smooth curves at varying speeds. Channel B always does the exact opposite. So if A is at full power, B is at zero power. If A is at the highest frequency, B is at the lowest frequency. It's a simple idea, but I liked the result.
 

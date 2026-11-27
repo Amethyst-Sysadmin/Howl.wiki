@@ -40,6 +40,8 @@ All of the FOC Stim specific settings are explained below.
 
 Sets which two electrodes are used to represent channel A in Howl's patterns (the other two that are not mentioned will form channel B). The effect is similar to moving cables around on a stereo device. But we can do this "rewiring" in software on the FOC Stim. Ignored when using the "Positional" algorithm, which is not channel based.
 
+I like "Low pairs with Mid-high" when using the electrode setup mentioned above, but this setting is personal preference.
+
 ### Pattern conversion algorithm
 
 This is a key setting and controls how Howl converts its stereo patterns into four phase output for the FOC Stim.

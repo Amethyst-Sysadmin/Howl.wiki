@@ -36,51 +36,47 @@ Most useful settings for the FOC Stim can be found in the "Device" tab. The othe
 
 All of the FOC Stim specific settings are explained below.
 
+### Electrode channel pairing
+
+Sets which two electrodes are used to represent channel A in Howl's patterns (the other two that are not mentioned will form channel B). The effect is similar to moving cables around on a stereo device. But we can do this "rewiring" in software on the FOC Stim. Ignored when using the "Positional" algorithm, which is not channel based.
+
 ### Pattern conversion algorithm
 
-This is a key setting and controls how Howl converts its stereo patterns into four phase output for the FOC Stim. Three different choices of algorithm are available to experiment with.
-
-#### Stereo emulation
-
-This is the standard approach for converting stereo patterns to four phase, and tends to feel smooth and predictable. It works by treating the first two electrodes like channel A, and the second two electrodes like channel B. So electrodes 1 & 2 always have the same intensity, and electrodes 3 & 4 always have the same intensity. For some patterns it can feel a bit too simplistic, since it doesn't take advantage of the FOC's per electrode control.
+This is a key setting and controls how Howl converts its stereo patterns into four phase output for the FOC Stim.
 
 #### Dynamic (default)
 
-The dynamic algorithm starts with a similar concept to stereo emulation of having two electrodes represent each stereo channel. But instead of both electrodes always having the same intensity (like they would in a stereo device) we dynamically shift the balance around between them. The balance between electrodes 1 & 2 varies depending on the channel A frequency, and the balance between electrodes 3 & 4 varies depending on the channel B frequency.
+Uses the electrodes you picked in "Electrode channel pairing" (1 & 2 by default) to represent channel A, and the others (3 & 4 by default) to represent channel B. Power is balanced between them according to the pattern that is being played.
 
-This approach takes advantage of the fact that Howl's patterns often use different pulse frequencies on each channel. That works on stereo devices like the Coyote, but the FOC only outputs a single pulse frequency at a time and cannot fully reproduce that effect. However the FOC is capable of distributing current in many more ways than a stereo device, due to its per electrode control. So this strategy of turning some frequency effects into positional effects allows all our pattern parameters to be represented (if not necessarily in a technically correct way), and produces more interesting true four phase output.
+We then apply an additional spatial effect on top where the balance within each electrode pair dynamically shifts around based on the difference between the two frequencies in our original stereo pattern. So sensations can converge (towards 2 & 3) or spread out (towards 1 & 4) as the pattern frequencies change.
 
-A **panning strength** parameter is available to adjust when the dynamic algorithm is selected. This controls how strong the frequency based panning effect will be.
+This approach takes advantage of the fact that Howl's patterns often use different pulse frequencies on each channel. That works on stereo devices like the Coyote, but the FOC only outputs a single pulse frequency at a time and cannot fully reproduce that effect. However the FOC is capable of distributing current in many more ways than a stereo device, due to its per electrode control. So this strategy of turning some frequency effects into spatial effects allows all our pattern parameters to be represented, and produces more interesting true four phase output.
+
+A **panning strength** parameter is available to adjust when the dynamic algorithm is selected. This controls how strong our extra spatial panning effect will be. Setting it to 0.0 disables the effect, resulting in output more like a stereo device, where both electrodes in a pair always have the same amplitude.
 
 #### Positional (funscript specific)
 
 The positional algorithm is designed specifically to be used with funscripts, and typically won't work well with other patterns. It's my attempt at implementing a more advanced positional effect specifically designed for the FOC that takes advantage of its individual electrode control.
 
-A **sensation width** parameter is available when the positional algorithm is selected. This controls how wide the sensation feels. Low values touch only nearby electrodes, creating a more intense sensation that's very focused at the current position. Higher values spread the sensation out more, so that it also touches electrodes further away from the current position.
+A **sensation width** parameter is available when the positional algorithm is selected. This controls how wide the sensation feels. Low values create a sensation that's more intense and focused at a single position. Higher values spread the sensation out more, so that it also touches electrodes further away from the scripted position.
 
-The positional algorithm is not necessarily always superior to dynamic for funscript use (I like both). Howl's funscript processing in general works best with "action based" funscripts. You might prefer Restim for "beat based" content.
+The positional algorithm is not necessarily always superior to dynamic for funscript use (either can be fun). Howl's funscript processing in general works best with "action based" funscripts. You might prefer Restim for "beat based" content.
 
 ### Maximum output current (amps)
 
 Adjust the intensity of the output. The maximum setting of 0.12 is roughly equivalent to 100% volume in Restim (if playing a pattern at maximum power). Lower settings cap the output at a lower level.
 
-### Carrier frequency (Hz)
+### Target duty cycle
 
-The frequency of the carrier wave that the FOC will create pulses from. Lower frequencies will produce longer pulses (at a given width).
+Sets what proportion of the time the FOC is active. At the default setting of 0.25, the FOC is firing wavelets 25% of the time, and is idle 75% of the time. Howl uses shorter pulses at high frequencies and longer pulses at low frequencies to try to maintain this proportion. This is partly for sensation reasons and partly to help with intensity balance across the frequency range.
 
-### Base pulse width (carrier cycles)
+Lower values transfer less energy to the user (potentially causing less densensitisation), but might not feel as good. So this value represents a trade off.
 
-How many carrier wave cycles long each pulse will be. This setting is used directly for pulse rates above 50Hz. Below that the width may be additionally increased based on "Low frequency thump".
+Because the FOC hardware can only make pulses so short or long, the actual ratio can exceed this target (especially if using very high pulse frequencies over 100Hz).
 
-### Low frequency thump
+### Maximum pulse width
 
-Dynamically increases pulse width depending on the pulse frequency. Takes effect when the frequency is 1-50Hz. Lower frequencies will receive a much more significant boost.
-
-The slider determines the overall strength of this boost effect. Higher values should give low frequency pulses a more "thumpy" sensation. When set to 0.0, no boost is applied and the base pulse width is used for all pulses.
-
-### Rise time (carrier cycles)
-
-Determines the shape of pulses and how quickly they get to full amplitude. Individual pulses should feel punchier at lower values, and more gentle at higher values.
+Caps how wide pulses can be to a specific length in carrier cycles. Howl uses longer pulses at low frequencies due to the duty cycle logic explained above. If you find low frequency pulses feel a bit too punchy,  this value can be lowered to reduce their intensity.
 
 ## Known issues
 
@@ -90,4 +86,4 @@ Some things in the settings UI don't make a ton of sense because it was designed
 
 ## Firmware note
 
-My testing was done with FOC Stim firmware 1.3.2. The FOC firmware is still under active development, and newer major versions (e.g. 2.x.x) are expected to contain breaking changes. When a major firmware update is released, Howl will refuse to connect to it until I have done appropriate testing and updated the app accordingly.
+I have tested with FOC Stim firmware 2.0.3. The FOC firmware is still under active development, and newer major versions (e.g. 3.x.x) are expected to contain breaking changes. When a major firmware update is released, Howl will refuse to connect to it until I have done appropriate testing and updated the app accordingly.

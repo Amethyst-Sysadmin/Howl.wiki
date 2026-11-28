@@ -22,7 +22,7 @@ The "Calibrate power" activity has a pattern to help you adjust this setting.
 
 The two sliders allow you to adjust the balance between high and low frequencies on each channel. If you are finding that either high or low frequencies feel too strong, you can use this setting to create a different balance that is more to your liking.
 
-Moving the slider left of the center shifts the balance towards low frequencies (high frequencies get weaker). Moving the slider right of the center instead shifts the balance towards high frequencies (low frequencies get weaker).
+Moving the slider left of the centre shifts the balance towards low frequencies (high frequencies get weaker). Moving the slider right of the centre instead shifts the balance towards high frequencies (low frequencies get weaker).
 
 The "Calibrate frequency" activity offers several different test patterns to help you adjust this setting. I suggest trying the "Swap" pattern, which flips between the highest and lowest frequencies, and adjusting the frequency balance slider until they feel equally powerful.
 
@@ -34,7 +34,7 @@ Users with a single estim device should generally leave this control at the defa
 
 ## Positional effect curve
 
-Howl uses positional effects whenever you play funscript files (and in certain activities). These use both channels to play positional panning effects. For example a position at the very bottom, only channel A plays. For a position in the center, both channels play equally.
+Howl uses positional panning effects whenever you play funscript files (and in certain activities) to give the illusion of stimulation occurring in a certain position. For example, for a position at the very bottom, only channel A plays. For a position in the centre, both channels play equally.
 
 This slider adjusts how Howl calculates the positional effect, so that whether one or both channels are playing, you still feel the correct intended strength. This makes the positional effect more convincing.
 
@@ -42,7 +42,7 @@ The "Calibrate position" activity has a pattern to help you adjust this setting.
 
 # Tweaks tab
 
-The tweaks tab contains various advanced setings that will not often be needed by typical users.
+The tweaks tab contains various advanced settings that will not often be needed by typical users.
 
 ## Amplitude feel
 

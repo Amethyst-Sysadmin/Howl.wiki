@@ -7,6 +7,7 @@ The Howl wiki contains documentation on most aspects of the app.
 ## Core functionality
 
 * [[Main controls|Main-controls]]
+* [[Player and recorder|Player-and-recorder]]
 * [[Settings]]
 
 ## Output devices and settings
